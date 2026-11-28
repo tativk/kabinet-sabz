@@ -1,0 +1,64 @@
+/* صفحهٔ جزئیات از رنگ‌ها، کارت‌ها و فونت مشترک Blog.css استفاده می‌کند. */
+.wd-page { max-width: 1440px; margin-inline: auto; }
+.wd-hero { position: relative; isolation: isolate; min-height: clamp(300px, 34vw, 465px); display: flex; align-items: center; padding: 24px 3.5%; }
+.wd-mask { position: absolute; }
+.wd-hero-photo { position: absolute; z-index: -1; inset: 10px auto 4px 1.5%; width: 72%; clip-path: var(--wd-mask); }
+.wd-heading { width: 30%; }
+.wd-crumbs { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; padding: 7px 12px; background: #f7eddf; border: 1px solid var(--wb-line); border-radius: 24px; font-size: 12px; }
+.wd-crumbs a { display: inline-flex; align-items: center; gap: 6px; }
+.wd-crumbs a:hover { text-decoration: underline; }
+.wd-crumbs > .wb-icon { width: 9px; height: 9px; }
+.wd-crumbs .wb-icon { color: var(--wb-olive); }
+.wd-heading h1 { margin-block: clamp(17px, 3vw, 42px) 14px; color: #42482d; font-size: clamp(27px, 3.35vw, 48px); line-height: 1.55; text-wrap: balance; }
+.wd-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 13px; font-size: clamp(11px, 1.14vw, 15px); border-top: 1px solid #ddd1bf; }
+.wood-blog .wd-meta { padding-block-start: 12px; }
+.wd-meta li { display: inline-flex; align-items: center; gap: 5px; }
+/* برخلاف فهرست، ابزارهای این صفحه سمت راست و متن مقاله سمت چپ هستند. */
+.wd-layout { width: min(95%, 1320px); margin: 15px auto 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.9fr); grid-template-areas: 'side story'; gap: clamp(15px, 2vw, 30px); align-items: start; }
+.wd-content { grid-area: story; min-width: 0; }
+.wb-side-detail { grid-area: side; gap: 22px; }
+.wb-side-detail .wb-search { height: 46px; flex-direction: row-reverse; padding-inline: 4px 10px; border-width: 1px; font-size: 13px; }
+.wb-side-detail .wb-panel h2 { min-height: 51px; }
+.wb-side-detail .wb-consult { aspect-ratio: 1.05; }
+.wb-side-detail .wb-consult .wb-pill { background: var(--wb-olive); color: white; }
+.wd-prose { padding: 12px clamp(8px, 2.3vw, 34px) 0 4px; font-size: clamp(16px, 1.83vw, 23px); line-height: 1.85; }
+.wd-lead { position: relative; }
+.wd-lead::before { content: ''; position: absolute; inset-block: 6px; inset-inline-start: -16px; border-inline-start: 1px solid var(--wb-line); }
+.wd-prose section { margin-block-start: 21px; }
+.wd-prose h2 { display: flex; align-items: center; gap: 9px; font-size: clamp(19px, 2.05vw, 27px); color: #333825; margin-block-end: 7px; }
+.wd-prose .wb-icon, .wd-related .wb-icon { color: #616b3d; }
+.wd-inline-photo { width: 100%; aspect-ratio: 3.03; border-radius: 16px; margin-block: 20px; }
+.wd-related { margin-block-start: 21px; }
+.wd-related > h2 { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: clamp(19px, 2.1vw, 27px); color: #40472e; margin-block-end: 15px; }
+.wd-related > h2::before, .wd-related > h2::after { content: ''; flex: 1; height: 1px; background: #a7a78c; }
+.wd-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(9px, 1.45vw, 20px); }
+.wb-card-mini .wb-card-photo { aspect-ratio: 1.53; }
+.wb-card-mini .wb-card-info { align-items: center; text-align: center; padding: 10px 7px 13px; gap: 9px; }
+.wb-card-mini h3 { order: -1; font-size: clamp(14px, 1.45vw, 18px); }
+/* تبلت عمودی: ابزارها بعد از مقاله؛ مطالب مرتبط همچنان کنار هم دیده می‌شوند. */
+@media (max-width: 839px) {
+  .wd-heading { width: 40%; }
+  .wd-hero-photo { width: 61%; }
+  .wd-layout { width: 93.5%; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'story' 'side'; gap: 32px; }
+  .wd-prose { padding-inline: 9px; }
+  .wd-lead::before { inset-inline-start: -8px; }
+  .wb-side-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .wb-side-detail .wb-search { grid-column: 1 / -1; }
+  .wb-side-detail .wb-consult { aspect-ratio: 1.7; }
+}
+/* موبایل: عنوان، تصویر، متن و در پایان ابزارها در یک مسیر عمودی خوانده می‌شوند. */
+@media (max-width: 639px) {
+  .wd-hero { min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 16px 16px 0; }
+  .wd-heading { width: 100%; order: -1; }
+  .wd-heading h1 { font-size: clamp(25px, 6vw, 34px); margin-block: 14px 10px; }
+  .wd-meta { font-size: 12px; }
+  .wd-hero-photo { position: relative; inset: auto; z-index: auto; width: 100%; aspect-ratio: 2; }
+  .wd-layout { width: calc(100% - 32px); }
+  .wd-prose { padding: 0 5px; line-height: 1.95; }
+  .wd-inline-photo { aspect-ratio: 2.15; }
+  .wd-related-grid, .wb-side-detail { grid-template-columns: minmax(0, 1fr); }
+  .wd-related-grid .wb-card-link { flex-direction: row; }
+  .wd-related-grid .wb-card-photo { width: 33%; aspect-ratio: auto; }
+  .wd-related-grid .wb-card-info { gap: 5px; }
+  .wb-side-detail .wb-cat-thumb { width: 56px; }
+}

@@ -16,6 +16,8 @@ import Terms from "../pages/Terms";
 import Login from "../pages/login";
 import Cart from "../pages/cart";
 import ProjectRequest from "../pages/ProjectRequest";
+import Blog from "../pages/Blog";
+import ArticleDetails from "../pages/ArticleDetails";
 
 
 
@@ -39,6 +41,9 @@ const AppRoutes = () => {
       <Route path="/Terms" element={<Terms />} />
       <Route path="/project-request" element={<ProjectRequest />} />
       <Route path="/Takmahsol" element={<Takmahsol />} />
+      <Route path="/Blog" element={<Blog />} />
+      <Route path="/ArticleDetails" element={<ArticleDetails />} />
+
       
 
     </Routes>

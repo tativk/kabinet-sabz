@@ -64,6 +64,7 @@ const navItems = [
   { label: "پروژه‌ها", to: "/Portfolio" },
   { label: "ثبت درخواست پروژه", to: "/project-request" },
   { label: "درباره ما", to: "/About" },
+  { label: " وبلاگ", to: "/Blog" },
 ];
 
 const searchablePages = [
