@@ -1,73 +1,215 @@
-import React, { Fragment, useId } from 'react';
-import './ArticleDetails.css';
+// ArticleDetails.jsx
+import React, { useId } from "react";
+import {
+  FiCalendar, FiChevronLeft, FiClock, FiGrid, FiHeadphones,
+  FiHome, FiMessageCircle, FiSearch, FiStar,
+} from "react-icons/fi";
+import { IoLeaf } from "react-icons/io5";
+import "./ArticleDetails.css";
 
-// آیکن‌های برداری مشترک دو صفحه؛ به فونت آیکن یا بستهٔ جداگانه نیازی نیست.
-const shapes = {
-  leaf: <><path fill="currentColor" stroke="none" d="M22 2C12 3.7 3.2 5.2 3.2 14.9c0 2 .6 3.6 1.7 4.7 4.8-5.2 8.8-9 14-13.1-4.5 4.9-8.5 9-12.5 14.1 3.1 1.6 7.8.7 10.6-2.9C20.4 13.4 20 8 22 2Z" /><path d="m2 23 5-7" /></>,
-  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-14 4h1m3 0h1m3 0h1m-9 3h1m3 0h1" /></>,
-  search: <><circle cx="10.5" cy="10.5" r="7.2" /><path d="m16 16 5.2 5.2" /></>,
-  left: <path d="m14.5 5-7 7 7 7" />, right: <path d="m9.5 5 7 7-7 7" />,
-  first: <path d="m11 6 6 6-6 6M5 6l6 6-6 6" />, last: <path d="m13 6-6 6 6 6m6-12-6 6 6 6" />,
-  grid: <g fill="currentColor" stroke="none">{[[1, 1], [13, 1], [1, 13], [13, 13]].map(([x, y]) => <rect key={`${x}-${y}`} x={x} y={y} width="10" height="10" rx="2" />)}</g>,
-  sofa: <><path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M5 19v2m14-2v2" /><path d="M2 11a2 2 0 0 1 4 0v3h12v-3a2 2 0 0 1 4 0v7H2Z" /></>,
-  cabinet: <><rect x="2" y="3" width="20" height="18" rx="1.4" /><path d="M12 3v18M2 10h20m-7 3v2m-6-2v2" /></>,
-  wood: <><path d="m2 12 12-8 8 4-12 9zM2 12v5l8 5 12-9V8m-12 9v5m3-11 3-2m-9 4 2-1" /></>,
-  bag: <><path d="M4 8h16l2 13H2zM8 10V6a4 4 0 0 1 8 0v4" /></>,
-  tool: <path d="M15 3a5.5 5.5 0 0 0-6 7.3L2.8 17a2.8 2.8 0 1 0 4 4l6.7-6.4a5.8 5.8 0 0 0 7.7-7.2l-3.6 3.4-3.1-1-1.1-3.1 3.4-3.4Z" />,
-  star: <path fill="currentColor" d="m12 2 3.1 6.4 7.1 1-5.1 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.1-5 7.1-1z" />,
-  fire: <path fill="currentColor" stroke="none" d="M13 1c.7 5.3 4.6 6.8 5.3 10 .9-1 1.4-2 1.4-3.3 5.5 7.6.9 14-6.4 14.7 3.7-2.8 3.1-5.9.2-9.4 0 3-2.6 3.9-2.9 6.4-.2 1.3.3 2.2 1 3.1C3.9 21.9 1 16.1 4.8 9.4c.2 2.2 1.4 3 2 3.6C6.9 8 12 6.4 13 1Z" />,
-  clock: <><circle cx="12" cy="12" r="9.2" /><path d="M12 6v6l4 2" /></>,
-  chat: <><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" /><path d="M7 10h2m4 0h3" /></>,
-  home: <><path d="m2 10 10-8 10 8M5 9v12h5v-7h4v7h5V9" /></>,
-};
-export function BlogIcon({ name }) {
-  return <svg className="wb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{shapes[name]}</svg>;
+/*
+  اتصال به Weblog.jsx قبلی:
+
+  ۱. بالای Weblog.jsx این import را اضافه کنید:
+  import ArticleDetailPage from "./ArticleDetails";
+
+  ۲. در تابع Weblog، به‌جای <ArticleDetails item={item} /> بنویسید:
+  <ArticleDetailPage
+    item={item}
+    articles={articles}
+    categories={categories}
+    settings={settings}
+    urlFor={blogUrl}
+  />
+
+  لینک کارت‌های صفحهٔ اصلی نیازی به تغییر ندارد.
+  برای هر مقاله در آرایهٔ articles، مقدار hero: "#" عکس بالای صفحه،
+  inside: "#" عکس میان متن و cover: "#" عکس کارت‌هاست.
+*/
+
+const fa = (number) => Number(number).toLocaleString("fa-IR");
+const categoryKeys = ["decor", "tips", "wood", "buying", "styles"];
+
+// تا زمان جایگزینی #، جای عکس خالی می‌ماند و درخواست تصویر ارسال نمی‌شود.
+function Photo({ src = "#", alt = "", className = "", priority = false }) {
+  return (
+    <div className={`ad-photo ${className}`}>
+      {src && src !== "#" && (
+        <img
+          src={src}
+          alt={alt}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+        />
+      )}
+    </div>
+  );
 }
 
-// وقتی مسیر خالی است هیچ درخواست شبکه‌ای برای عکس فرستاده نمی‌شود.
-export function ImageSlot({ src = '', alt = '', className = '', eager = false, style }) {
-  // همهٔ جایگاه‌های عکسِ غیر از بنر اصلی، در نبود تصویر اختصاصی از عکس عمومی استفاده می‌کنند.
-  const imageSrc = src || '/images/baner77.png';
-  return <span className={`wb-image ${className}`} style={style} aria-hidden={alt ? undefined : true}>
-    <img src={imageSrc} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-  </span>;
+function ArticleDate({ date }) {
+  return (
+    <span className="ad-date">
+      <FiCalendar aria-hidden="true" />
+      <bdi dir="ltr">{date}</bdi>
+    </span>
+  );
 }
 
-export default function ArticleDetails({ article, sidebar, relatedCards, homeHref, categoryLabel }) {
-  const { title, date, minutes, comments, intro, sections } = article;
-  const mask = `blog-photo-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  return <div className="wd-page">
-    <header className="wd-hero">
-      {/* لبهٔ منحنی قاب عکس، مستقل از اندازهٔ فایل تصویری باقی می‌ماند. */}
-      <svg width="0" height="0" aria-hidden="true" focusable="false" className="wd-mask"><defs>
-        <clipPath id={mask} clipPathUnits="objectBoundingBox"><path d="M.052 0H.832C.955 0 .84 .36 .817 .51C.784 .69 .79 .78 .864 .812C.924 .841 .973 .905 1 .934C.788 .989 .57 1 .317 1C.069 1 0 .976 0 .829V.113C0 .047 .02 0 .052 0Z" /></clipPath>
-      </defs></svg>
-      <ImageSlot className="wd-hero-photo" src={article.hero || article.cover} eager alt={title} style={{ '--wd-mask': `url(#${mask})` }} />
-      <div className="wd-heading">
-        <nav className="wd-crumbs" aria-label="مسیر صفحه"><a href={homeHref}><BlogIcon name="home" />خانه</a><BlogIcon name="left" /><a href="#/blog">وبلاگ</a><BlogIcon name="left" /><span aria-current="page">{categoryLabel}</span></nav>
-        <h1>{title}</h1>
-        <ul className="wd-meta" aria-label="مشخصات مقاله">
-          <li><BlogIcon name="calendar" /><bdi dir="ltr">{date}</bdi></li>
-          <li><BlogIcon name="clock" />{minutes.toLocaleString('fa-IR')} دقیقه مطالعه</li>
-          <li><BlogIcon name="chat" />{comments.toLocaleString('fa-IR')} دیدگاه</li>
-        </ul>
+function ArticleHero({ item, category, urlFor }) {
+  const clipId = useId().replace(/:/g, "");
+
+  return (
+    <header className="ad-hero">
+      {/* این مسیر، لبهٔ منحنی عکسِ سمت چپ را مطابق وایرفریم می‌سازد. */}
+      <svg className="ad-clip" width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id={clipId} clipPathUnits="objectBoundingBox">
+            <path d="M.05,0 H.82 C.88,0 .89,.15 .85,.34 C.82,.49 .79,.70 .80,.78 C.81,.83 .88,.82 1,.94 C.79,1 .32,1 .12,1 Q0,1 0,.85 V.13 Q0,0 .05,0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      <div className="ad-hero-art" style={{ "--ad-curve": `url(#${clipId})` }}>
+        <Photo src={item.hero} alt={item.title} priority />
+      </div>
+
+      <div className="ad-hero-copy">
+        <nav className="ad-crumb" aria-label="مسیر راهنما">
+          <a href="/"><FiHome aria-hidden="true" /> خانه</a>
+          <FiChevronLeft aria-hidden="true" />
+          <a href={urlFor()}>وبلاگ</a>
+          <FiChevronLeft aria-hidden="true" />
+          <a href={urlFor({ category: item.topics[0] })}>{category.title}</a>
+        </nav>
+
+        <h1>{item.title}</h1>
+
+        <div className="ad-meta">
+          <ArticleDate date={item.date} />
+          <span><FiClock aria-hidden="true" />{fa(item.minutes)} دقیقه مطالعه</span>
+          <span><FiMessageCircle aria-hidden="true" />{fa(item.comments)} دیدگاه</span>
+        </div>
       </div>
     </header>
-    <div className="wd-layout">
-      <div className="wd-content">
-        <article className="wd-prose" aria-label={title}>
-          <p className="wd-lead">{intro}</p>
-          {sections.map(([heading, text], i) => <Fragment key={heading}>
-            <section><h2><BlogIcon name="leaf" />{heading}</h2><p>{text}</p></section>
-            {/* در وایرفریم، عکس عریض بعد از نخستین بخش متن قرار دارد. */}
-            {i === 0 && <ImageSlot className="wd-inline-photo" src={article.bodyImage} alt={article.bodyAlt || ''} />}
-          </Fragment>)}
-        </article>
-        <section className="wd-related" aria-label="مطالب مرتبط">
-          <h2>مطالب مرتبط <BlogIcon name="leaf" /></h2><div className="wd-related-grid">{relatedCards}</div>
-        </section>
+  );
+}
+
+function ArticleSidebar({ item, articles, categories, settings, urlFor }) {
+  const popular = [
+    "interior-design-ideas", "kitchen-colors", "cabinet-care", "living-room-sofa",
+  ]
+    .map((slug) => articles.find((article) => article.slug === slug))
+    .filter((article) => article && article.slug !== item.slug)
+    .slice(0, 3);
+
+  return (
+    <aside className="ad-sidebar" aria-label="ابزارهای وبلاگ">
+      {/* ارسال فرم، نتیجهٔ جستجو را در همان صفحهٔ اصلی وبلاگ نمایش می‌دهد. */}
+      <form className="ad-search" action={urlFor()} method="get" role="search">
+        <button type="submit" aria-label="جستجو"><FiSearch /></button>
+        <input name="q" type="search" placeholder="جستجو در وبلاگ..." aria-label="عبارت جستجو" />
+      </form>
+
+      <section className="ad-panel">
+        <h2><FiGrid aria-hidden="true" />دسته‌بندی‌ها</h2>
+        <nav className="ad-rows" aria-label="دسته‌بندی مقالات">
+          {categoryKeys.map((key) => (
+            <a className="ad-row" href={urlFor({ category: key })} key={key}>
+              <Photo src={categories[key].image} />
+              <span>{categories[key].title}</span>
+              <FiChevronLeft className="ad-arrow" aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      <section className="ad-panel">
+        <h2><FiStar aria-hidden="true" />مطالب محبوب</h2>
+        <div className="ad-rows">
+          {popular.map((article) => (
+            <a className="ad-row ad-row--popular" key={article.slug}
+              href={urlFor({ article: article.slug })}>
+              <Photo src={article.cover} />
+              <span>{article.title}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <a className="ad-consult" href={settings.consultationUrl}
+        aria-label="درخواست مشاوره رایگان طراحی و اجرای کابینت">
+        <img src="/weblogbaner.png" alt="" loading="lazy" />
+        {/* اگر نوشته داخل خود بنر باشد، متن دوباره روی آن چاپ نمی‌شود. */}
+        {!settings.consultationIncludesText && (
+          <div className="ad-consult-copy">
+            <FiHeadphones className="ad-headphones" aria-hidden="true" />
+            <strong>مشاوره رایگان طراحی<br />و اجرای کابینت</strong>
+            <span className="ad-pill">درخواست مشاوره <FiChevronLeft /></span>
+          </div>
+        )}
+      </a>
+    </aside>
+  );
+}
+
+function RelatedArticles({ item, articles, urlFor }) {
+  // مقاله‌های دارای بیشترین دستهٔ مشترک زودتر نمایش داده می‌شوند.
+  const score = (article) => article.topics.filter((t) => item.topics.includes(t)).length;
+  const related = articles.filter((a) => a.slug !== item.slug)
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, 3);
+
+  if (!related.length) return null;
+
+  return (
+    <section className="ad-related" aria-label="مطالب مرتبط">
+      <h2 className="ad-related-title">مطالب مرتبط <IoLeaf aria-hidden="true" /></h2>
+      <div className="ad-cards">
+        {related.map((a) => (
+          // کل کارت یک لینک است؛ نیازی به کلیک دقیق روی دکمه نیست.
+          <a className="ad-card" key={a.slug} href={urlFor({ article: a.slug })}
+            aria-label={`مطالعهٔ ${a.title}`}>
+            <Photo src={a.cover} className="ad-cover" />
+            <div className="ad-card-copy">
+              <h3>{a.title}</h3>
+              <ArticleDate date={a.date} />
+              <span className="ad-pill">مطالعه بیشتر <FiChevronLeft /></span>
+            </div>
+          </a>
+        ))}
       </div>
-      {sidebar}
+    </section>
+  );
+}
+
+export default function ArticleDetailPage({ item, articles, categories, settings, urlFor }) {
+  return (
+    <div className="ad-page" dir="rtl" lang="fa">
+      <ArticleHero item={item} category={categories[item.topics[0]]} urlFor={urlFor} />
+
+      <div className="ad-layout">
+        <main className="ad-main">
+          <article className="ad-story" aria-label={item.title}>
+            <p className="ad-intro">{item.intro}</p>
+            {item.sections.map(([heading, text], index) => (
+              <React.Fragment key={heading}>
+                {/* عکس عریض میان بخش اول و دوم مقاله قرار می‌گیرد. */}
+                {index === 1 && (
+                  <Photo src={item.inside} alt={`تصویر تکمیلی ${item.title}`} className="ad-inside" />
+                )}
+                <section className="ad-section">
+                  <h2><IoLeaf aria-hidden="true" />{heading}</h2>
+                  <p>{text}</p>
+                </section>
+              </React.Fragment>
+            ))}
+          </article>
+          <RelatedArticles item={item} articles={articles} urlFor={urlFor} />
+        </main>
+
+        <ArticleSidebar item={item} articles={articles} categories={categories}
+          settings={settings} urlFor={urlFor} />
+      </div>
     </div>
-  </div>;
+  );
 }

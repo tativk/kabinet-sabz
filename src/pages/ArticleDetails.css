@@ -1,64 +1,342 @@
-/* صفحهٔ جزئیات از رنگ‌ها، کارت‌ها و فونت مشترک Blog.css استفاده می‌کند. */
-.wd-page { max-width: 1440px; margin-inline: auto; }
-.wd-hero { position: relative; isolation: isolate; min-height: clamp(300px, 34vw, 465px); display: flex; align-items: center; padding: 24px 3.5%; }
-.wd-mask { position: absolute; }
-.wd-hero-photo { position: absolute; z-index: -1; inset: 10px auto 4px 1.5%; width: 72%; clip-path: var(--wd-mask); }
-.wd-heading { width: 30%; }
-.wd-crumbs { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; padding: 7px 12px; background: #f7eddf; border: 1px solid var(--wb-line); border-radius: 24px; font-size: 12px; }
-.wd-crumbs a { display: inline-flex; align-items: center; gap: 6px; }
-.wd-crumbs a:hover { text-decoration: underline; }
-.wd-crumbs > .wb-icon { width: 9px; height: 9px; }
-.wd-crumbs .wb-icon { color: var(--wb-olive); }
-.wd-heading h1 { margin-block: clamp(17px, 3vw, 42px) 14px; color: #42482d; font-size: clamp(27px, 3.35vw, 48px); line-height: 1.55; text-wrap: balance; }
-.wd-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 13px; font-size: clamp(11px, 1.14vw, 15px); border-top: 1px solid #ddd1bf; }
-.wood-blog .wd-meta { padding-block-start: 12px; }
-.wd-meta li { display: inline-flex; align-items: center; gap: 5px; }
-/* برخلاف فهرست، ابزارهای این صفحه سمت راست و متن مقاله سمت چپ هستند. */
-.wd-layout { width: min(95%, 1320px); margin: 15px auto 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.9fr); grid-template-areas: 'side story'; gap: clamp(15px, 2vw, 30px); align-items: start; }
-.wd-content { grid-area: story; min-width: 0; }
-.wb-side-detail { grid-area: side; gap: 22px; }
-.wb-side-detail .wb-search { height: 46px; flex-direction: row-reverse; padding-inline: 4px 10px; border-width: 1px; font-size: 13px; }
-.wb-side-detail .wb-panel h2 { min-height: 51px; }
-.wb-side-detail .wb-consult { aspect-ratio: 1.05; }
-.wb-side-detail .wb-consult .wb-pill { background: var(--wb-olive); color: white; }
-.wd-prose { padding: 12px clamp(8px, 2.3vw, 34px) 0 4px; font-size: clamp(16px, 1.83vw, 23px); line-height: 1.85; }
-.wd-lead { position: relative; }
-.wd-lead::before { content: ''; position: absolute; inset-block: 6px; inset-inline-start: -16px; border-inline-start: 1px solid var(--wb-line); }
-.wd-prose section { margin-block-start: 21px; }
-.wd-prose h2 { display: flex; align-items: center; gap: 9px; font-size: clamp(19px, 2.05vw, 27px); color: #333825; margin-block-end: 7px; }
-.wd-prose .wb-icon, .wd-related .wb-icon { color: #616b3d; }
-.wd-inline-photo { width: 100%; aspect-ratio: 3.03; border-radius: 16px; margin-block: 20px; }
-.wd-related { margin-block-start: 21px; }
-.wd-related > h2 { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: clamp(19px, 2.1vw, 27px); color: #40472e; margin-block-end: 15px; }
-.wd-related > h2::before, .wd-related > h2::after { content: ''; flex: 1; height: 1px; background: #a7a78c; }
-.wd-related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(9px, 1.45vw, 20px); }
-.wb-card-mini .wb-card-photo { aspect-ratio: 1.53; }
-.wb-card-mini .wb-card-info { align-items: center; text-align: center; padding: 10px 7px 13px; gap: 9px; }
-.wb-card-mini h3 { order: -1; font-size: clamp(14px, 1.45vw, 18px); }
-/* تبلت عمودی: ابزارها بعد از مقاله؛ مطالب مرتبط همچنان کنار هم دیده می‌شوند. */
-@media (max-width: 839px) {
-  .wd-heading { width: 40%; }
-  .wd-hero-photo { width: 61%; }
-  .wd-layout { width: 93.5%; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'story' 'side'; gap: 32px; }
-  .wd-prose { padding-inline: 9px; }
-  .wd-lead::before { inset-inline-start: -8px; }
-  .wb-side-detail { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .wb-side-detail .wb-search { grid-column: 1 / -1; }
-  .wb-side-detail .wb-consult { aspect-ratio: 1.7; }
+/* ArticleDetails.css */
+
+/* همهٔ استایل‌ها مخصوص جزئیات مقاله‌اند و روی صفحهٔ فروشگاه اثر ندارند. */
+.ad-page {
+  --ad-bg: #fcf7ef;
+  --ad-card: #fffbf5;
+  --ad-ink: #29251e;
+  --ad-olive: #505634;
+  --ad-leaf: #697747;
+  --ad-border: #e9dfd1;
+  --ad-shadow: 0 2px 5px rgb(76 52 29 / 9%);
+  min-height: 100vh;
+  background: var(--ad-bg);
+  color: var(--ad-ink);
+  font-family: Vazirmatn, IRANSans, Tahoma, sans-serif;
+  line-height: 1.8;
+  text-align: start;
 }
-/* موبایل: عنوان، تصویر، متن و در پایان ابزارها در یک مسیر عمودی خوانده می‌شوند. */
-@media (max-width: 639px) {
-  .wd-hero { min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 16px 16px 0; }
-  .wd-heading { width: 100%; order: -1; }
-  .wd-heading h1 { font-size: clamp(25px, 6vw, 34px); margin-block: 14px 10px; }
-  .wd-meta { font-size: 12px; }
-  .wd-hero-photo { position: relative; inset: auto; z-index: auto; width: 100%; aspect-ratio: 2; }
-  .wd-layout { width: calc(100% - 32px); }
-  .wd-prose { padding: 0 5px; line-height: 1.95; }
-  .wd-inline-photo { aspect-ratio: 2.15; }
-  .wd-related-grid, .wb-side-detail { grid-template-columns: minmax(0, 1fr); }
-  .wd-related-grid .wb-card-link { flex-direction: row; }
-  .wd-related-grid .wb-card-photo { width: 33%; aspect-ratio: auto; }
-  .wd-related-grid .wb-card-info { gap: 5px; }
-  .wb-side-detail .wb-cat-thumb { width: 56px; }
+.ad-page, .ad-page * { box-sizing: border-box; }
+.ad-page :where(h1, h2, h3, p) { margin: 0; }
+.ad-page a { color: inherit; text-decoration: none; }
+.ad-page :where(button, input) { font: inherit; color: inherit; }
+.ad-page svg { flex-shrink: 0; }
+.ad-page :where(a, button, input):focus-visible {
+  outline: 3px solid #788952;
+  outline-offset: 3px;
+}
+.ad-photo { overflow: hidden; background: #eae0d2; }
+.ad-photo img, .ad-consult > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* سربرگ: عنوان سمت راست، عکس منحنی سمت چپ */
+.ad-hero {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1400px);
+  min-height: clamp(300px, 33.5vw, 465px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+}
+.ad-clip { position: absolute; pointer-events: none; }
+.ad-hero-art {
+  position: absolute;
+  z-index: -1;
+  inset: 10px auto 0 1.5%;
+  width: 72%;
+  clip-path: var(--ad-curve);
+}
+.ad-hero-art .ad-photo { height: 100%; }
+.ad-hero-copy {
+  width: 34%;
+  padding: 22px clamp(20px, 3.5vw, 50px) 22px 0;
+  display: grid;
+  justify-items: start;
+  gap: clamp(18px, 2.3vw, 32px);
+}
+.ad-crumb, .ad-crumb a, .ad-meta, .ad-meta span, .ad-date, .ad-pill {
+  display: inline-flex;
+  align-items: center;
+}
+.ad-crumb {
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 6px 13px;
+  border: 1px solid var(--ad-border);
+  border-radius: 30px;
+  background: #f5ecdf;
+  font-size: clamp(10px, 1.15vw, 14px);
+}
+.ad-crumb a { gap: 5px; }
+.ad-crumb > svg { width: 11px; color: #a69782; }
+.ad-crumb a svg { color: var(--ad-olive); }
+.ad-hero-copy h1 {
+  color: #424a2f;
+  font-size: clamp(27px, 3.45vw, 49px);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.ad-meta {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+  padding-top: 12px;
+  border-block-start: 1px solid #cfc5b4;
+  font-size: clamp(11px, 1.15vw, 14px);
+}
+.ad-meta span, .ad-date { gap: 5px; white-space: nowrap; }
+.ad-meta svg, .ad-date svg { font-size: 15px; }
+
+/* در جهت راست‌به‌چپ، اولین ستونِ تعریف‌شده همان ستون سمت راست است. */
+.ad-layout {
+  width: min(100%, 1360px);
+  margin-inline: auto;
+  padding: 20px clamp(16px, 2.6vw, 38px) clamp(45px, 6vw, 85px);
+  display: grid;
+  grid-template-columns: minmax(205px, 25%) minmax(0, 1fr);
+  grid-template-areas: "sidebar article";
+  align-items: start;
+  gap: clamp(18px, 2.4vw, 35px);
+}
+.ad-main { grid-area: article; min-width: 0; }
+.ad-sidebar { grid-area: sidebar; min-width: 0; display: grid; gap: 22px; }
+.ad-story { padding-inline: clamp(5px, 1.6vw, 24px); }
+.ad-story p {
+  font-size: clamp(16px, 1.85vw, 22px);
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+.ad-story .ad-intro {
+  margin-block: 12px 22px;
+  padding-inline-start: clamp(14px, 2.2vw, 30px);
+  border-inline-start: 2px solid #eee4d7;
+}
+.ad-section + .ad-section { margin-block-start: 23px; }
+.ad-section h2, .ad-related-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(19px, 2.1vw, 28px);
+}
+.ad-section h2 { margin-block-end: 5px; }
+.ad-section h2 svg, .ad-related-title svg { color: var(--ad-leaf); }
+.ad-inside {
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  margin-block: 22px 14px;
+  border-radius: 17px;
+}
+
+/* جستجو، دسته‌بندی‌ها و مطالب محبوب */
+.ad-search {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 5px 15px;
+  border: 1px solid var(--ad-border);
+  border-radius: 40px;
+  background: var(--ad-card);
+}
+.ad-search:focus-within { border-color: var(--ad-leaf); }
+.ad-search input {
+  min-width: 0;
+  width: 100%;
+  padding-block: 6px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  text-align: start;
+  font-size: 14px;
+}
+.ad-search button {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 21px;
+  cursor: pointer;
+}
+.ad-panel, .ad-card {
+  border: 1px solid var(--ad-border);
+  background: var(--ad-card);
+  box-shadow: var(--ad-shadow);
+  overflow: hidden;
+  border-radius: 15px;
+}
+.ad-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 51px;
+  padding: 8px 16px;
+  background: var(--ad-olive);
+  color: #fffdf7;
+  font-size: clamp(16px, 1.8vw, 22px);
+}
+.ad-panel h2 svg { font-size: 22px; }
+.ad-rows { padding: 5px 9px; }
+.ad-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 7px;
+  font-size: clamp(14px, 1.52vw, 18px);
+  line-height: 1.7;
+}
+.ad-row + .ad-row { border-top: 1px solid #f0e8dc; }
+.ad-row .ad-photo { flex: 0 0 27%; aspect-ratio: 1.24; border-radius: 9px; }
+.ad-row--popular .ad-photo { flex-basis: 32%; aspect-ratio: 1.14; }
+.ad-arrow { margin-inline-start: auto; font-size: 17px; }
+
+/* بنر مشاوره؛ نوشته روی سمت راست تصویر قرار می‌گیرد. */
+.ad-consult {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.06;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #b69d7e;
+  box-shadow: var(--ad-shadow);
+}
+.ad-consult-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: clamp(12px, 1.7vw, 24px);
+  color: white;
+  background: linear-gradient(to top left, rgb(52 33 17 / 72%), transparent 85%);
+}
+.ad-consult-copy strong { font-size: clamp(16px, 1.8vw, 24px); line-height: 1.8; }
+.ad-headphones {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--ad-olive);
+}
+.ad-pill {
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 17px;
+  border-radius: 30px;
+  background: #e9d1b2;
+  color: #45331f;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ad-consult .ad-pill { color: white; background: var(--ad-olive); }
+
+/* سه کارت مرتبط زیر مقاله */
+.ad-related { margin-block-start: 24px; }
+.ad-related-title {
+  margin-block-end: 15px;
+  justify-content: center;
+  color: var(--ad-olive);
+}
+.ad-related-title::before, .ad-related-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #b8b59c;
+}
+.ad-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ad-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ad-cover { aspect-ratio: 1.55; }
+.ad-card-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 9px;
+  text-align: center;
+}
+.ad-card h3 { font-size: clamp(14px, 1.4vw, 18px); line-height: 1.75; }
+.ad-card .ad-date { color: #635443; font-size: 13px; }
+.ad-card .ad-pill { margin-top: auto; }
+@media (hover: hover) {
+  .ad-card:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgb(76 52 29 / 14%); }
+  .ad-row:hover, .ad-crumb a:hover { color: var(--ad-leaf); }
+}
+
+/* تبلت: ستون جانبی باریک‌تر و فضای خواندن متن بیشتر می‌شود. */
+@media (min-width: 721px) and (max-width: 960px) {
+  .ad-layout { grid-template-columns: minmax(180px, 25%) minmax(0, 1fr); gap: 17px; }
+  .ad-hero-copy { width: 38%; }
+  .ad-hero-art { width: 68%; }
+  .ad-story { padding-inline: 0; }
+  .ad-row { gap: 7px; }
+  .ad-cards { gap: 9px; }
+  .ad-card .ad-pill { padding-inline: 10px; font-size: 12px; }
+}
+
+/* موبایل: ابتدا عکس و عنوان، سپس مقاله و مطالب مرتبط، در پایان سایدبار */
+@media (max-width: 720px) {
+  .ad-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 12px 16px 0;
+  }
+  .ad-hero-art {
+    position: static;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+    clip-path: none;
+    border-radius: 22px 22px 48px 22px;
+  }
+  .ad-hero-copy { width: 100%; padding: 15px 0 0; gap: 10px; }
+  .ad-hero-copy h1 { font-size: clamp(25px, 5.3vw, 34px); }
+  .ad-crumb, .ad-meta { font-size: 12px; }
+  .ad-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "article" "sidebar";
+    padding-inline: 16px;
+    gap: 30px;
+  }
+  .ad-story { padding-inline: 0; }
+  .ad-story .ad-intro { margin-block-start: 0; }
+  .ad-inside { aspect-ratio: 2.1; }
+  .ad-sidebar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+  .ad-search { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+  .ad-cards, .ad-sidebar { grid-template-columns: minmax(0, 1fr); }
+  .ad-card { flex-direction: row; }
+  .ad-cover { width: 35%; flex-shrink: 0; aspect-ratio: auto; }
+  .ad-card-copy { align-items: flex-start; text-align: start; padding: 11px 13px; }
+  .ad-row .ad-photo { flex-basis: 60px; }
+  .ad-row--popular .ad-photo { flex-basis: 76px; }
+  .ad-consult { aspect-ratio: 1.5; }
+  .ad-consult-copy { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-card { transition: none; }
+  .ad-card:hover { transform: none; }
 }
