@@ -20,7 +20,8 @@ import {
   FiZoomIn,
   FiHeadphones,
 } from "react-icons/fi";
-
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import "./Takmahsol.css";
 
 const productImages = [
@@ -277,7 +278,9 @@ function Takmahsol() {
   };
 
   return (
+    
     <main className="product-page" dir="rtl">
+      <Header /> 
       <div className="product-page-inner">
 
         {/* مسیر راهنما */}
@@ -713,6 +716,7 @@ function Takmahsol() {
           </button>
         </div>
       )}
+      <Footer />        
     </main>
   );
 }

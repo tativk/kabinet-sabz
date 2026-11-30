@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import {
   FiHome,
   FiArrowLeft,
@@ -142,7 +143,9 @@ export default function Services() {
   };
 
   return (
+    
     <main className="services-page" dir="rtl">
+      <Header />
 
       {/* بخش اول: بنر اصلی */}
 
@@ -444,6 +447,8 @@ export default function Services() {
 
       </section>
 
+    <Footer />
     </main>
+    
   );
 }

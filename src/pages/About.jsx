@@ -1,5 +1,6 @@
 import React from "react";
-
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import {
   FiHome,
   FiArrowLeft,
@@ -37,6 +38,7 @@ const reasons = [
 export default function About() {
   return (
     <main className="about-page" dir="rtl">
+      <Header />
 
       {/* بخش اول: درباره ما */}
 
@@ -181,6 +183,7 @@ export default function About() {
       <section className="about-craft">
 
         <picture className="about-craft__background">
+          
   <source
     media="(max-width: 380px)"
     srcSet="/baner55.png"
@@ -254,6 +257,7 @@ export default function About() {
         </div>
 
       </section>
+      <Footer />
 
     </main>
   );
