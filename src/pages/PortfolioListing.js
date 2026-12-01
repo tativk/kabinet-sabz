@@ -1,6 +1,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import "./PortfolioListing.css";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 const PORTFOLIO_API_URL = `${API_BASE_URL}/api/v1/portfolio/`;
@@ -195,6 +197,7 @@ export default function Portfolio() {
 
   return (
     <main className="portfolio-page" dir="rtl">
+      <Header /> 
       <section className="portfolio-intro" aria-labelledby="portfolio-title">
         <img
           src={asset("portfolio-hero-banner.jpg")}
@@ -459,6 +462,7 @@ export default function Portfolio() {
           </a>
         </div>
       </section>
+      <Footer />
     </main>
   );
 }

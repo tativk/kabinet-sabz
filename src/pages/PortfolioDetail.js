@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import "./PortfolioDetail.css";
 
 const projectImages = [
@@ -231,6 +233,7 @@ export default function Portfolio() {
   if (loading) {
     return (
       <main className="portfolio-page" dir="rtl">
+        <Header />
         <p className="portfolio-empty">در حال دریافت اطلاعات پروژه...</p>
       </main>
     );

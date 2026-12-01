@@ -2,6 +2,8 @@ import React, { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { FiHeart } from "react-icons/fi";
 import { FaHeart } from "react-icons/fa";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import "./HomeOriginal.css";
 
 
@@ -209,6 +211,7 @@ const prev = useCallback(
 
   return (
     <>
+      <Header />
 
       <main className="home" dir="rtl">
         {/* ---------------- هیرو / اسلایدر ---------------- */}
@@ -318,6 +321,8 @@ const prev = useCallback(
             </div>
           ))}
         </section>
+              <Footer />
+
       </main>
 
     </>

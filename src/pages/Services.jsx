@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 import {
   FiHome,
   FiArrowLeft,
@@ -142,7 +144,9 @@ export default function Services() {
   };
 
   return (
+    
     <main className="services-page" dir="rtl">
+      <Header />
 
       {/* بخش اول: بنر اصلی */}
 
@@ -229,7 +233,7 @@ export default function Services() {
 
                 <p>{service.description}</p>
 
-                <a href="/contact" className="service-card__link">
+                <a href={`/Services/${service.id}`} className="service-card__link">
                   <span>مشاهده جزئیات</span>
                   <FiArrowLeft />
                 </a>
@@ -444,6 +448,8 @@ export default function Services() {
 
       </section>
 
+    <Footer />
     </main>
+    
   );
 }

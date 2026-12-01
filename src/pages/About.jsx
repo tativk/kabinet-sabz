@@ -1,5 +1,6 @@
 import React from "react";
-
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import {
   FiHome,
   FiArrowLeft,
@@ -37,6 +38,7 @@ const reasons = [
 export default function About() {
   return (
     <main className="about-page" dir="rtl">
+      <Header />
 
       {/* بخش اول: درباره ما */}
 
@@ -87,6 +89,73 @@ export default function About() {
         </div>
 
       </section>
+
+      {/* بخش دوم: معرفی مؤسس و متخصص مجموعه */}
+
+      <section className="about-founder about-container">
+        <div className="about-founder__content">
+          <span className="about-section-kicker">
+            آشنایی با مؤسس مجموعه
+          </span>
+
+          <h2>علیرضا دشتی</h2>
+
+          <h3>مؤسس و متخصص مجموعه چوب سبز</h3>
+
+          <p>
+            من علیرضا دشتی هستم؛ فعال و متخصص حوزه صنایع چوب و ساخت مصنوعات
+            چوبی. فعالیت حرفه‌ای خود را از سال ۱۳۹۰ آغاز کرده‌ام و طی بیش از
+            یک دهه فعالیت مستمر، تجربه ارزشمندی در زمینه طراحی و اجرای کابینت
+            و ساخت اکسسوری‌های چوبی به دست آورده‌ام.
+          </p>
+
+          <p>
+            دارای مدرک کارشناسی مهندسی صنایع چوب و کاغذ هستم و در حال ادامه
+            تحصیل در مقطع کارشناسی ارشد می‌باشم.
+          </p>
+
+          <p>
+            در کنار فعالیت اجرایی، به‌عنوان دبیر رشته صنایع چوب در هنرستان
+            نیز مشغول به تدریس هستم. این تجربه باعث شده دانش تخصصی و مهارت‌های
+            عملی را در کنار یکدیگر به کار بگیرم و همواره به دنبال یادگیری،
+            پیشرفت و استفاده از روش‌های نوین در این حرفه باشم.
+          </p>
+
+          <p>
+            در مجموعه چوب سبز تلاش می‌کنم با تکیه بر دانش تخصصی، تجربه عملی
+            و توجه به جزئیات، محصولاتی باکیفیت، زیبا، کاربردی و متناسب با
+            نیاز و سلیقه مشتریان ارائه دهم.
+          </p>
+
+          <div className="about-founder__motto">
+            چوب سبز؛ تلفیق دانش، تجربه و هنر در صنعت چوب
+          </div>
+        </div>
+
+        <div className="about-founder__visual">
+          <div className="about-founder__portrait">
+            <img
+              src="/alireza-dashti.jpg"
+              alt="علیرضا دشتی، مؤسس و متخصص مجموعه چوب سبز"
+            />
+          </div>
+
+          <div className="about-founder__certificate">
+            <div className="about-founder__certificate-heading">
+              <span>مدرک تحصیلی</span>
+              <span>کارشناسی مهندسی صنایع چوب و کاغذ</span>
+            </div>
+
+            <img
+              src="/admin-certificate.jpg"
+              alt="مدرک تحصیلی علیرضا دشتی"
+            />
+          </div>
+        </div>
+      </section>
+
+
+
 
 
       {/* بخش دوم: از ایده تا اجرا */}
@@ -181,6 +250,7 @@ export default function About() {
       <section className="about-craft">
 
         <picture className="about-craft__background">
+          
   <source
     media="(max-width: 380px)"
     srcSet="/baner55.png"
@@ -254,6 +324,7 @@ export default function About() {
         </div>
 
       </section>
+      <Footer />
 
     </main>
   );

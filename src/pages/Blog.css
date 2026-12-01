@@ -1,0 +1,511 @@
+/* Weblog.css */
+
+/* رنگ‌ها و تایپوگرافی مشترک؛ اگر وزیرمتن در سایت بارگذاری شده باشد استفاده می‌شود. */
+.wb {
+  --paper: #fcf7ef;
+  --card: #fffbf5;
+  --olive: #505433;
+  --leaf: #667443;
+  --ink: #29251e;
+  --line: #e9dfd2;
+  --sand: #ead2b2;
+  --shadow: 0 2px 5px rgb(80 53 29 / 10%), 0 0 0 1px rgb(108 81 49 / 4%);
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Vazirmatn, IRANSans, Tahoma, sans-serif;
+  line-height: 1.8;
+  text-align: start;
+}
+.wb, .wb *, .wb *::before, .wb *::after { box-sizing: border-box; }
+.wb :where(h1, h2, h3, p) { margin: 0; }
+.wb a { color: inherit; text-decoration: none; }
+.wb :where(input, button) { font: inherit; color: inherit; }
+.wb button { cursor: pointer; }
+.wb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.wb svg { flex-shrink: 0; }
+.wb :where(a, button, input):focus-visible {
+  outline: 3px solid #778553;
+  outline-offset: 3px;
+}
+.wb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.wb-shell {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3.4vw, 48px);
+}
+.wb-photo, .wb-detail-photo { overflow: hidden; background: #ebe1d2; }
+.wb-layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(20px, 2.8vw, 38px);
+  padding-bottom: clamp(55px, 9vw, 140px);
+}
+.wb-main { grid-area: main; min-width: 0; }
+.wb-side { grid-area: side; display: grid; min-width: 0; gap: 28px; }
+
+/* صفحهٔ اصلی: هیرو تمام‌عرض و ستون مقالات در سمت راست */
+.wb-home-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1024 / 320;
+  background: #ece1ce;
+  margin-top: clamp(12px, 2vw, 22px);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.wb-hero-copy {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 3%;
+  width: 37%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  color: #454c30;
+}
+.wb-hero-copy > svg { font-size: clamp(14px, 2.1vw, 32px); }
+.wb-hero-copy h1 { font-size: clamp(20px, 4vw, 62px); }
+.wb-hero-copy p { font-size: clamp(12px, 1.65vw, 23px); }
+.wb-layout--home {
+  grid-template-columns: minmax(0, 1fr) minmax(205px, 28%);
+  grid-template-areas: "main side";
+  padding-top: clamp(22px, 3.5vw, 48px);
+}
+.wb-search {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding-inline: 21px 12px;
+  border: 1px solid #dfd4c6;
+  border-radius: 100px;
+  background: rgb(255 252 247 / 70%);
+  box-shadow: inset 0 0 0 1px rgb(113 85 57 / 6%);
+}
+.wb-search:focus-within { border-color: var(--leaf); }
+.wb-search input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  text-align: start;
+}
+.wb-search input::placeholder { color: #938c81; }
+.wb-search button {
+  flex: 0 0 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  font-size: 22px;
+}
+.wb-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-block: 28px 22px;
+  color: #25261d;
+  font-size: clamp(19px, 2vw, 27px);
+}
+.wb-heading svg, .wb-story h2 svg { color: var(--leaf); }
+.wb-heading::after, .wb-heading--related::before {
+  content: "";
+  flex: 1;
+  height: 1px;
+  margin-inline-start: 4px;
+  background: #a6a38e;
+}
+.wb-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.2vw, 30px);
+}
+.wb-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #eee5d9;
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.wb-card-cover { width: 100%; aspect-ratio: 1.76; }
+.wb-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  padding: 14px clamp(12px, 1.45vw, 20px) 10px;
+}
+.wb-date, .wb-meta span, .wb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.wb-date { color: #554838; font-size: 13px; }
+.wb-date svg { font-size: 16px; }
+.wb-card h3 { font-size: clamp(16px, 1.7vw, 22px); line-height: 1.75; }
+.wb-card-body p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.wb-pill {
+  align-self: center;
+  justify-content: center;
+  margin-block-start: auto;
+  padding: 6px 20px;
+  border-radius: 50px;
+  background: var(--sand);
+  color: #42321e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wb-pill svg { font-size: 17px; }
+.wb-filter {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: -8px 18px;
+  font-size: 14px;
+}
+.wb-filter a, .wb-empty a { color: var(--olive); text-decoration: underline; }
+.wb-empty { padding-block: 35px; }
+.wb-pager {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: clamp(30px, 5vw, 64px);
+}
+.wb-pager > * {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card);
+  color: var(--olive);
+  font-weight: 700;
+}
+.wb-pager [aria-current="page"] { background: var(--olive); color: white; }
+.wb-disabled { opacity: .45; }
+
+/* پنل دسته‌بندی، پربازدیدها و بنر مشاوره */
+.wb-panel {
+  overflow: hidden;
+  border: 1px solid #eee4d7;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.wb-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 9px 18px;
+  border-radius: 14px 14px 7px 7px;
+  background: var(--olive);
+  color: #fffdf6;
+  font-size: clamp(17px, 1.8vw, 22px);
+}
+.wb-panel-title svg { font-size: 23px; }
+.wb-panel-list { padding: 6px 12px; }
+.wb-panel-list > a + a { border-top: 1px solid #efe7db; }
+.wb-category, .wb-popular {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 7px;
+  font-size: clamp(14px, 1.55vw, 18px);
+}
+.wb-category { min-height: 52px; }
+.wb-category > svg:first-child { font-size: 24px; color: #5d4b33; }
+.wb-row-arrow { margin-inline-start: auto; font-size: 19px; }
+.wb-category[aria-current="page"] { color: var(--olive); font-weight: 700; }
+.wb-popular .wb-photo {
+  flex: 0 0 36%;
+  aspect-ratio: 1.15;
+  border-radius: 11px;
+}
+.wb-consult {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.13;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 15px;
+  background: #bda584;
+  box-shadow: var(--shadow);
+}
+.wb-consult-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: clamp(14px, 2vw, 26px);
+  color: white;
+  background: linear-gradient(to top left, rgb(51 30 12 / 67%), transparent 78%);
+}
+.wb-consult-copy strong { font-size: clamp(17px, 1.9vw, 25px); line-height: 1.9; }
+.wb-consult-copy .wb-pill { align-self: flex-start; margin: 0; }
+.wb-consult-copy > svg {
+  padding: 5px;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--olive);
+}
+
+/* جزئیات: تصویر منحنی در چپ، عنوان و مسیر راهنما در راست */
+.wb-detail-hero {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1420px);
+  min-height: 300px;
+  aspect-ratio: 3 / 1;
+  margin-inline: auto;
+}
+.wb-clip-def { position: absolute; pointer-events: none; }
+.wb-detail-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 10px auto 0 1.5%;
+  width: 72%;
+  clip-path: url(#wb-hero-curve);
+}
+.wb-detail-copy {
+  width: 34%;
+  min-height: inherit;
+  height: 100%;
+  padding: 20px 3.4% 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 28px);
+}
+.wb-crumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  background: #f3e9db;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  font-size: clamp(10px, 1.15vw, 14px);
+}
+.wb-crumb a { display: inline-flex; align-items: center; gap: 4px; }
+.wb-crumb > svg { width: 11px; color: #968a79; }
+.wb-crumb a svg { color: var(--olive); }
+.wb-detail-copy h1 {
+  font-size: clamp(27px, 3.35vw, 48px);
+  line-height: 1.55;
+  color: #434a2e;
+  text-wrap: balance;
+}
+.wb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid #d6ccb9;
+  color: #524533;
+  font-size: clamp(10px, 1.12vw, 14px);
+}
+.wb-meta span { gap: 4px; white-space: nowrap; }
+.wb-meta svg { font-size: 15px; }
+
+/* ترتیب ستون‌ها عمداً برعکس صفحهٔ فهرست است. */
+.wb-layout--detail {
+  grid-template-columns: minmax(205px, 25%) minmax(0, 1fr);
+  grid-template-areas: "side main";
+  padding-top: 20px;
+  gap: clamp(18px, 2.3vw, 32px);
+  padding-inline: clamp(16px, 2.6vw, 38px);
+}
+.wb-layout--detail .wb-side { gap: 22px; }
+.wb-search--side {
+  flex-direction: row-reverse;
+  min-height: 45px;
+  padding-inline: 4px 10px;
+  font-size: 13px;
+}
+.wb-layout--detail .wb-panel-list { padding-inline: 8px; }
+.wb-category-photo { flex: 0 0 27%; aspect-ratio: 1.23; border-radius: 9px; }
+.wb-layout--detail .wb-popular .wb-photo { flex-basis: 31%; }
+.wb-layout--detail .wb-consult { aspect-ratio: 1.06; }
+.wb-layout--detail .wb-consult .wb-pill { background: var(--olive); color: white; }
+.wb-story { padding-inline: clamp(8px, 1.7vw, 24px); }
+.wb-story p {
+  font-size: clamp(16px, 1.85vw, 22px);
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+.wb-story .wb-intro {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: clamp(14px, 2.2vw, 30px);
+  margin: 12px 0 21px;
+}
+.wb-story h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-block: 19px 5px;
+  font-size: clamp(19px, 2.1vw, 27px);
+  line-height: 1.65;
+}
+.wb-inline-photo {
+  width: 100%;
+  margin-block: 22px 13px;
+  aspect-ratio: 3 / 1;
+  border-radius: 18px;
+}
+.wb-heading--related {
+  color: var(--olive);
+  justify-content: center;
+  margin-block: 24px 14px;
+}
+.wb-related {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 21px);
+}
+.wb-card--compact .wb-card-cover { aspect-ratio: 1.55; }
+.wb-card--compact .wb-card-body { align-items: center; text-align: center; padding: 12px 8px; }
+.wb-card--compact h3 { order: -1; font-size: clamp(14px, 1.45vw, 18px); }
+.wb-card--compact .wb-pill { margin-top: auto; }
+
+@media (hover: hover) {
+  .wb-card:hover { transform: translateY(-3px); box-shadow: 0 7px 17px rgb(80 53 29 / 13%); }
+  .wb-category:hover, .wb-popular:hover, .wb-crumb a:hover { color: var(--leaf); }
+  .wb-pager a:not([aria-current]):hover { background: #efe6d8; }
+}
+
+/* تبلت: دو ستون مقاله حفظ می‌شود؛ جزئیات فضای بیشتری برای متن می‌گیرد. */
+@media (min-width: 701px) and (max-width: 950px) {
+  .wb-shell { padding-inline: 20px; }
+  .wb-layout { gap: 17px; }
+  .wb-layout--home { grid-template-columns: minmax(0, 1fr) minmax(185px, 27%); }
+  .wb-layout--detail { grid-template-columns: minmax(175px, 25%) minmax(0, 1fr); }
+  .wb-side { gap: 19px; }
+  .wb-cards { gap: 13px; }
+  .wb-panel-title { gap: 9px; padding-inline: 12px; }
+  .wb-category, .wb-popular { gap: 7px; }
+  .wb-detail-copy { width: 38%; }
+  .wb-detail-photo { width: 68%; }
+  .wb-story { padding-inline: 0; }
+  .wb-card--compact .wb-pill { padding-inline: 10px; font-size: 12px; }
+}
+
+/* موبایل: ترتیب خواندن، ابتدا محتوای اصلی و سپس ابزارهای جانبی است. */
+@media (max-width: 700px) {
+  .wb-layout--home, .wb-layout--detail {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "main" "side";
+    gap: 30px;
+    padding-inline: 16px;
+  }
+  
+  .wb-layout--home { padding-top: 20px; }
+  .wb-heading { margin-block: 20px 14px; }
+  .wb-search { min-height: 46px; }
+  .wb-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+  .wb-side > .wb-search { grid-column: 1 / -1; }
+  .wb-panel-title { font-size: 16px; min-height: 46px; }
+  .wb-detail-hero {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 12px 16px 0;
+  }
+  .wb-detail-photo {
+    position: static;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    clip-path: none;
+    border-radius: 22px 22px 48px 22px;
+  }
+  .wb-detail-copy { width: 100%; height: auto; padding: 15px 0 0; gap: 10px; }
+  .wb-detail-copy h1 { font-size: clamp(24px, 5.7vw, 33px); }
+  .wb-crumb { font-size: 12px; }
+  .wb-meta { font-size: 12px; gap: 8px 16px; }
+  .wb-story { padding-inline: 0; }
+  .wb-story .wb-intro { margin-top: 0; }
+  .wb-inline-photo { aspect-ratio: 2.15; }
+  .wb-layout--detail .wb-consult { aspect-ratio: 1.4; }
+}
+
+/* موبایل کوچک: کارت‌ها تک‌ستونه و دکمه‌ها مناسب لمس هستند. */
+@media (max-width: 520px) {
+  .wb-cards, .wb-side, .wb-related { grid-template-columns: minmax(0, 1fr); }
+  .wb-cards { gap: 18px; }
+  .wb-card-body { padding: 12px 15px; }
+  .wb-card h3 { font-size: 18px; }
+  .wb-pager { gap: 5px; }
+  .wb-pager > * { width: 35px; height: 38px; border-radius: 12px; }
+  .wb-consult, .wb-layout--detail .wb-consult { aspect-ratio: 1.55; }
+.wb-consult-copy {
+    padding: 14px 16px;
+    align-items: center;
+    text-align: center;
+  }
+  .wb-consult-copy > svg {
+    align-self: center;
+  }
+  .wb-consult-copy strong {
+    font-size: clamp(20px, 3.2vw, 14px);
+    line-height: 5.5;
+    white-space: nowrap;
+  }
+  .wb-consult-copy strong br {
+    display: none;
+  }
+  .wb-consult-copy .wb-pill {
+    align-self: center;
+  }  .wb-popular .wb-photo, .wb-layout--detail .wb-popular .wb-photo { flex-basis: 80px; }
+  .wb-category-photo { flex-basis: 58px; }
+  .wb-related .wb-card { flex-direction: row; }
+  .wb-related .wb-card-cover { width: 35%; flex-shrink: 0; aspect-ratio: auto; }
+  .wb-related .wb-card-body { align-items: flex-start; text-align: start; }
+  .wb-related h3 { font-size: 15px; }
+  .wb-related .wb-pill { align-self: flex-start; padding: 4px 12px; font-size: 12px; }
+  .wb-hero-copy { width: 42%; inset-inline-start: 1%; }
+  .wb-hero-copy p { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-card { transition: none; }
+  .wb-card:hover { transform: none; }
+}
