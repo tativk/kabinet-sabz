@@ -18,6 +18,8 @@ import {
   FiX,
 } from "react-icons/fi";
 import "./FAQ.css";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 const categories = [
   { id: "all", label: "همه سوالات", icon: "grid" },
@@ -456,9 +458,11 @@ function FaqCta() {
 export default function FAQ() {
   return (
     <main className="faq-page" dir="rtl">
+      <Header />
       <FaqHero />
       <FaqContent />
       <FaqCta />
+      <Footer />
     </main>
   );
 }

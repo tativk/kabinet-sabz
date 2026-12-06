@@ -18,6 +18,7 @@ import {
 } from "react-icons/fi";
 import "./Consultation.css";
 
+
 const steps = [
   [
     FiFileText,
@@ -323,4 +324,6 @@ export default function Consultation() {
       </div>
     </main>
   );
+
 }
+

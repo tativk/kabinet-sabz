@@ -62,7 +62,7 @@ const navItems = [
   { label: "خدمات", to: "/Services" },
   { label: "محصولات", to: "/HomeOriginal" },
   { label: "پروژه‌ها", to: "/Portfolio" },
-  { label: "ثبت درخواست پروژه", to: "/project-request" },
+  { label: "درخواست مشاوره", to: "/consultation" },
   { label: "درباره ما", to: "/About" },
   { label: " وبلاگ", to: "/Blog" },
 ];
@@ -178,8 +178,8 @@ export default function Header() {
           <Link className="cs-header__mobile-cart" to="/cart">
             سبد خرید
           </Link>
-          <Link className="cs-header__mobile-cta" to="/consultation">
-            درخواست مشاوره <Icon name="chat" size={18} />
+          <Link className="cs-header__mobile-cta" to="/project-request">
+           ثبت درخواست پروژه<Icon name="chat" size={18} />
           </Link>
         </nav>
 
@@ -223,8 +223,8 @@ export default function Header() {
                 .toLocaleString("fa-IR")}
             </span>
           </Link>
-          <Link className="cs-header__cta" to="/consultation">
-            <span>درخواست مشاوره</span>
+          <Link className="cs-header__cta" to="/project-request">
+            <span>ثبت درخواست پروژه</span>
             <Icon name="chat" size={19} />
           </Link>
         </div>

@@ -12,7 +12,7 @@ import Sample from "../pages/Sample";
 import Consultation from "../pages/Consultation";
 import Takmahsol from "../pages/Takmahsol";
 import FAQ from "../pages/FAQ";
-import Terms from "../pages/Terms";
+import Rules from "../pages/Rules";
 import Login from "../pages/login";
 import Cart from "../pages/cart";
 import ProjectRequest from "../pages/ProjectRequest";
@@ -38,7 +38,7 @@ const AppRoutes = () => {
       <Route path="/Sample" element={<Sample />} />
       <Route path="/consultation" element={<Consultation />} />
       <Route path="/faq" element={<FAQ />} />
-      <Route path="/Terms" element={<Terms />} />
+      <Route path="/Rules" element={<Rules />} />
       <Route path="/project-request" element={<ProjectRequest />} />
       <Route path="/Takmahsol" element={<Takmahsol />} />
       <Route path="/Blog" element={<Blog />} />
