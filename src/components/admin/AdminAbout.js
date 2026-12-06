@@ -1,5 +1,5 @@
+
 import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useOutletContext } from "react-router-dom";
 import {
   FiArrowLeft, FiAward, FiBookOpen, FiCheckCircle, FiEdit3,
   FiEye, FiFeather, FiHeart, FiHome, FiImage, FiInfo,
@@ -172,12 +172,8 @@ function PhotoCard({
   );
 }
 
-export default function AdminAbout() {
-  // همان داده‌ای که PanelLayout داشبورد گرفته؛ درخواست تکراری نمی‌فرستیم.
-  const { about, refresh } = useOutletContext();
-  const { hash } = useLocation();
-  const navigate = useNavigate();
-  const active = hash.slice(1);
+export default function AdminAbout({ about, refresh, activeSection = "", onSectionChange }) {
+  const active = activeSection;
   const page = about.data;
   const base = about.base;
 
@@ -220,7 +216,7 @@ export default function AdminAbout() {
             رفتن به بخش
             <select
               value={sections.some(([id]) => id === active) ? active : ""}
-              onChange={(event) => navigate(`/panel/about#${event.target.value}`)}
+              onChange={(event) => onSectionChange(event.target.value)}
             >
               <option value="" disabled>انتخاب بخش</option>
               {sections.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
@@ -326,9 +322,9 @@ export default function AdminAbout() {
             <Card id="media" title="تصاویر و مدرک" icon={FiImage} className="am-media">
               <nav aria-label="رفتن به جایگاه تصویر">
                 {mediaSlots.map(({ key, label, id }) => (
-                  <Link key={key} className="am-button" to={`/panel/about#${id}`}>
+                  <button key={key} className="am-button" type="button" onClick={() => onSectionChange(id)}>
                     {label}
-                  </Link>
+                  </button>
                 ))}
               </nav>
             </Card>
