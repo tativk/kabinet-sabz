@@ -22,10 +22,6 @@ import ServiceDetails from "../pages/ServiceDetails";
 import Dashboard, { PanelLayout } from "../components/AdminDashboard";
 import AdminAbout from "../components/AdminAbout";
 
-
-
-
-
 const AppRoutes = () => {
   return (
     <Routes>
@@ -48,15 +44,11 @@ const AppRoutes = () => {
       <Route path="/Takmahsol" element={<Takmahsol />} />
       <Route path="/Blog" element={<Blog />} />
       <Route path="/ArticleDetails" element={<ArticleDetails />} />
-      <Route path="/Services/:id" element={<ServiceDetails />} />  
-
-
-    <Route path="/panel" element={<PanelLayout />}>
+      <Route path="/Services/:id" element={<ServiceDetails />} />
+      <Route path="/panel" element={<PanelLayout />}>
       <Route index element={<Dashboard />} />
-      <Route path="about" element={<AdminAbout />} />
-    </Route>
-
-
+      <Route path="/about" element={<AdminAbout />} />
+      </Route>
     </Routes>
   );
 };

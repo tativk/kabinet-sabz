@@ -190,7 +190,7 @@ export default function Login() {
       />
       <section className="csau-panel">
         <img className="csau-logo" alt="چوب سبز" src={assets + "logo.png"} />
-        {!login && <small>مرحله {["", "۱", "۲", "۳"][step]} از ۳</small>}
+      
         <h1 tabIndex={-1} ref={heading}>
           {title}
         </h1>
