@@ -1,11 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
-import {
-  Link,
-  NavLink,
-  Outlet,
-  useLocation,
-  useOutletContext,
-} from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import {
   FiActivity,
   FiAlertCircle,
@@ -39,7 +32,7 @@ const leaf = `${publicRoot}/images/Terms/terms-leaf.png`;
 // عکس تزئینی داشبورد است، نه تصویر ثبت‌شده برای صفحهٔ درباره ما.
 const kitchen = `${publicRoot}/images/Home/about-kitchen-photo.png`;
 
-const aboutEndpoint = new URL(
+export const aboutEndpoint = new URL(
   process.env.REACT_APP_ABOUT_API_URL ||
     (process.env.NODE_ENV === "development"
       ? "http://127.0.0.1:8000/api/v1/about/"
@@ -133,129 +126,19 @@ function usePanelResource(url, kind, revision) {
   return resource;
 }
 
+export function useAdminResources() {
+  const [revision, setRevision] = useState(0);
+  const about = usePanelResource(aboutEndpoint.href, "about", revision);
+  const health = usePanelResource(healthEndpoint, "health", revision);
+  const refresh = () => setRevision((value) => value + 1);
+  return { about, health, refresh };
+}
+
 function formatTime(value) {
   return new Intl.DateTimeFormat("fa-IR", {
     hour: "2-digit",
     minute: "2-digit",
   }).format(value);
-}
-
-function SideContent({ onChoose }) {
-  const navClass = ({ isActive }) => `wd-nav-link${isActive ? " active" : ""}`;
-
-  return (
-    <>
-      <div className="wd-brand">
-        <img src={logo} alt="" />
-        <strong>چوب سبز</strong>
-        <span>پنل مدیریت</span>
-      </div>
-
-      <nav className="wd-nav" aria-label="منوی پنل">
-        <NavLink end to="/panel" className={navClass} onClick={onChoose}>
-          <FiGrid /> داشبورد
-        </NavLink>
-        <NavLink to="/panel/about" className={navClass} onClick={onChoose}>
-          <FiFileText /> مدیریت درباره ما
-        </NavLink>
-      </nav>
-
-      <div className="wd-side-bottom">
-        <img src={leaf} alt="" />
-        <Link to="/" onClick={onChoose}>
-          <FiLogOut /> بازگشت به سایت
-        </Link>
-      </div>
-    </>
-  );
-}
-
-export function PanelLayout() {
-  const [revision, setRevision] = useState(0);
-  const about = usePanelResource(aboutEndpoint.href, "about", revision);
-  const health = usePanelResource(healthEndpoint, "health", revision);
-  const dialog = useRef(null);
-  const { pathname } = useLocation();
-
-  function closeMenu() {
-    dialog.current?.close();
-  }
-
-  useEffect(() => {
-    const media = window.matchMedia("(min-width: 861px)");
-    function closeOnDesktop() {
-      if (media.matches) dialog.current?.close();
-    }
-    media.addEventListener("change", closeOnDesktop);
-    return () => media.removeEventListener("change", closeOnDesktop);
-  }, []);
-
-  return (
-    <div
-      className="wd-panel"
-      dir="rtl"
-      lang="fa"
-      style={{ "--wd-leaf": `url("${leaf}")` }}
-    >
-      <a className="wd-skip" href="#wd-main">رفتن به محتوای صفحه</a>
-
-      <aside className="wd-side">
-        <SideContent />
-      </aside>
-
-      <dialog ref={dialog} className="wd-drawer" aria-label="منوی مدیریت">
-        <button type="button" className="wd-close" onClick={closeMenu}>
-          <FiX /> بستن منو
-        </button>
-        <SideContent onChoose={closeMenu} />
-      </dialog>
-
-      <div className="wd-workspace">
-        <header className="wd-top">
-          <div className="wd-top-right">
-            <button
-              type="button"
-              className="wd-menu-button wd-pill"
-              aria-label="باز کردن منوی مدیریت"
-              aria-haspopup="dialog"
-              onClick={() => dialog.current?.showModal()}
-            >
-              <FiMenu />
-            </button>
-
-            <a
-              className="wd-account"
-              href={adminUrl}
-              target="_blank"
-              rel="noreferrer"
-              title="ورود به مدیریت جنگو"
-            >
-              <span className="wd-avatar"><FiUser /></span>
-              مدیریت سیستم <FiChevronDown size={15} />
-            </a>
-          </div>
-
-          <a className="wd-pill" href="/" target="_blank" rel="noreferrer">
-            <FiExternalLink /> مشاهده سایت
-          </a>
-        </header>
-
-        <main
-          id="wd-main"
-          tabIndex={-1}
-          className={pathname.replace(/\/$/, "") === "/panel" ? "wd-main" : "wd-main wd-main-about"}
-        >
-          <Outlet
-            context={{
-              about,
-              health,
-              refresh: () => setRevision((value) => value + 1),
-            }}
-          />
-        </main>
-      </div>
-    </div>
-  );
 }
 
 function StatusCard({ icon: Icon, title, value, detail, tone = "neutral" }) {
@@ -289,18 +172,17 @@ function ResourceCard({ resource, icon, title, success }) {
   );
 }
 
-function Shortcut({ icon: Icon, label, hash }) {
+function Shortcut({ icon: Icon, label, hash, onSelectAboutSection }) {
   return (
-    <Link className="wd-shortcut" to={`/panel/about#${hash}`}>
+    <button className="wd-shortcut" type="button" onClick={() => onSelectAboutSection(hash)}>
       <Icon className="wd-shortcut-icon" />
       <strong>{label}</strong>
       <span><FiChevronLeft /></span>
-    </Link>
+    </button>
   );
 }
 
-export default function Dashboard() {
-  const { about, health, refresh } = useOutletContext();
+export default function AdminDashboard({ about, health, refresh, onSelectAboutSection, onOpenAbout }) {
   const page = about.data;
 
   const completeMediaKeys =
@@ -340,9 +222,9 @@ export default function Dashboard() {
               {page?.hero_title?.trim() || "مدیریت محتوای بخش درباره ما و مشاهده صفحه عمومی سایت."}
             </p>
             <div className="wd-actions">
-              <Link className="wd-pill wd-primary" to="/panel/about">
+              <button className="wd-pill wd-primary" type="button" onClick={onOpenAbout}>
                 <FiEdit3 /> مدیریت درباره ما
-              </Link>
+              </button>
               <a className="wd-pill" href="/About" target="_blank" rel="noreferrer">
                 <FiExternalLink /> مشاهده صفحه عمومی
               </a>
@@ -394,9 +276,9 @@ export default function Dashboard() {
           <h2><FiZap /> میان‌برها</h2>
           <p>به بخش‌های مهم دسترسی سریع داشته باشید.</p>
           <div className="wd-shortcut-grid">
-            <Shortcut icon={FiUser} label="معرفی مؤسس" hash="founder" />
-            <Shortcut icon={FiBookOpen} label="داستان ما" hash="story" />
-            <Shortcut icon={FiImage} label="تصاویر و مدرک" hash="media" />
+            <Shortcut icon={FiUser} label="معرفی مؤسس" hash="founder" onSelectAboutSection={onSelectAboutSection} />
+            <Shortcut icon={FiBookOpen} label="داستان ما" hash="story" onSelectAboutSection={onSelectAboutSection} />
+            <Shortcut icon={FiImage} label="تصاویر و مدرک" hash="media" onSelectAboutSection={onSelectAboutSection} />
           </div>
         </section>
       </div>

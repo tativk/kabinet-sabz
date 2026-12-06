@@ -19,12 +19,7 @@ import ProjectRequest from "../pages/ProjectRequest";
 import Blog from "../pages/Blog";
 import ArticleDetails from "../pages/ArticleDetails";
 import ServiceDetails from "../pages/ServiceDetails";
-import Dashboard, { PanelLayout } from "../components/AdminDashboard";
-import AdminAbout from "../components/AdminAbout";
-
-
-
-
+import Admin from "../pages/admin";
 
 const AppRoutes = () => {
   return (
@@ -48,15 +43,8 @@ const AppRoutes = () => {
       <Route path="/Takmahsol" element={<Takmahsol />} />
       <Route path="/Blog" element={<Blog />} />
       <Route path="/ArticleDetails" element={<ArticleDetails />} />
-      <Route path="/Services/:id" element={<ServiceDetails />} />  
-
-
-    <Route path="/panel" element={<PanelLayout />}>
-      <Route index element={<Dashboard />} />
-      <Route path="about" element={<AdminAbout />} />
-    </Route>
-
-
+      <Route path="/Services/:id" element={<ServiceDetails />} />
+      <Route path="/admin" element={<Admin />} />
     </Routes>
   );
 };
