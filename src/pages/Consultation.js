@@ -17,6 +17,8 @@ import {
   FiX,
 } from "react-icons/fi";
 import "./Consultation.css";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 
 const steps = [
@@ -116,6 +118,7 @@ export default function Consultation() {
         "--cq-wide": "url('/images/Home/04-hero-dream-kitchen.png')",
         "--cq-narrow": "url('/images/Home/about-kitchen-photo.png')",
       }}>
+        <Header />
       <section className="cq-hero">
         <div>
           <h1>درخواست مشاوره</h1>
@@ -322,6 +325,7 @@ export default function Consultation() {
             : states.find((s) => s[0] === status)?.[2]}
         </span>
       </div>
+      <Footer />
     </main>
   );
 
