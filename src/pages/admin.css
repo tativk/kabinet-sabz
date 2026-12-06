@@ -1,0 +1,38 @@
+/* استایل‌های چارچوب مشترک پنل مدیریت */
+.wd-nav-link {
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-align: right;
+  font: inherit;
+}
+.wd-shortcut {
+  font: inherit;
+  color: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+.wd-shortcut:focus-visible, .wd-nav-link:focus-visible {
+  outline: 3px solid #ad682d;
+  outline-offset: 3px;
+}
+.wd-shortcut {
+  border: 1px solid var(--line);
+  font: inherit;
+  width: 100%;
+  cursor: pointer;
+}
+.wd-shortcut:focus-visible,
+.wd-nav-link:focus-visible {
+  outline: 3px solid #ad682d;
+  outline-offset: 3px;
+}
+.wd-nav-link {
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-align: right;
+  font: inherit;
+}
