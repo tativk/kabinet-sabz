@@ -29,10 +29,14 @@ const LineIcon = ({ name, size = 22, className = "" }) => {
 };
 
 const quickLinks = [
+  ["وبلاگ", "/Blog"],
   ["خدمات", "/Services"],
   ["پروژه‌ها", "/Portfolio"],
   ["درباره ما", "/About"],
   ["تماس با ما", "/Contact"],
+  ["سوالات متداول", "/FAQ"],
+  ["قوانین و مقررات", "/Rules"],
+  ["درخواست مشاوره", "/consultation"],
 ];
 
 function SocialLinks({ mobile = false }) {

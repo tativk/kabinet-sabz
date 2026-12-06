@@ -2,7 +2,7 @@ import React, {useRef, useState} from 'react';
 import {FiMessageCircle,FiFeather,FiFileText,FiCalendar,FiPhone,FiHeadphones,FiUser,FiList,FiEdit2,FiUploadCloud,FiLock,FiArrowLeft,FiLoader,FiCheck,FiX} from 'react-icons/fi';
 import './Consultation.css';
 
-const steps=[[FiFileText,'بررسی اطلاعات','اطلاعات ثبت‌شده توسط کارشناسان ما بررسی می‌شود.'],[FiPhone,'تماس کارشناس','کارشناس چوب سبز برای بررسی و مشاوره با شما تماس می‌گیرد.'],[FiCalendar,'هماهنگی بازدید یا برآورد اولیه','در صورت نیاز، زمان بازدید از محل یا ارائه برآورد اولیه هماهنگ می‌شود.']];
+    const steps=[[FiFileText,'بررسی اطلاعات','اطلاعات ثبت‌شده توسط کارشناسان ما بررسی می‌شود.'],[FiPhone,'تماس کارشناس','کارشناس چوب سبز برای بررسی و مشاوره با شما تماس می‌گیرد.'],[FiCalendar,'هماهنگی بازدید یا برآورد اولیه','در صورت نیاز، زمان بازدید از محل یا ارائه برآورد اولیه هماهنگ می‌شود.']];
 const states=[['busy',FiLoader,'در حال ارسال','در حال ارسال اطلاعات. لطفاً منتظر بمانید…'],['error',FiX,'خطای فرم','لطفاً اطلاعات خواسته‌شده را به‌درستی وارد کنید.'],['success',FiCheck,'ثبت موفق','درخواست شما با موفقیت ثبت شد.']];
 const digits=s=>s.replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632));
 const Split=({desktop,mobile})=><><span className="cq-desktop">{desktop}</span><span className="cq-mobile">{mobile}</span></>;
@@ -22,3 +22,4 @@ export default function Consultation(){
  <section className="cq-card cq-contact"><h2><i><Split desktop={<FiHeadphones/>} mobile={<FiPhone/>}/></i>ارتباط سریع‌تر</h2><p>شماره تماس چوب سبز</p><a href={'tel:'+(process.env.REACT_APP_CONTACT_PHONE||'+982112345678')}><FiPhone/><Split desktop="با ما تماس بگیرید" mobile="تماس تلفنی"/><FiArrowLeft/></a></section></div>
  <div className="cq-states">{states.map(([id,Icon,title,text])=><div key={id} className={'cq-state '+id+(status===id?' active':'')}><i><Icon/></i><div><strong>{title}</strong><small>{id==='error'&&status==='error'?error:text}</small></div></div>)}</div><span className="cq-sr" role="status">{status==='error'?error:states.find(s=>s[0]===status)?.[2]}</span></div></main>;
 }
+

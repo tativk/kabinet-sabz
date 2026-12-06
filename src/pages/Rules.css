@@ -750,3 +750,562 @@
   }
 
 }
+
+
+/* =========================================
+   RULES HERO - FAQ STYLE
+========================================= */
+
+.terms-page .terms-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  background: #2B1B14;
+}
+
+/* BACKGROUND IMAGE */
+
+.terms-page .terms-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+
+  width: 100%;
+  height: 100%;
+
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+
+/* DARK OVERLAY */
+
+.terms-page .terms-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background:
+    linear-gradient(
+      270deg,
+      rgba(30, 24, 14, 0.76) 0%,
+      rgba(30, 24, 14, 0.55) 28%,
+      rgba(30, 24, 14, 0.20) 58%,
+      rgba(30, 24, 14, 0.05) 100%
+    );
+}
+
+/* HERO CONTENT */
+
+.terms-page .terms-hero-content {
+  position: absolute;
+
+  top: 31%;
+  right: 7%;
+
+  z-index: 3;
+
+  width: 440px;
+  max-width: 42%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  text-align: right;
+  color: #fff;
+}
+
+/* TITLE */
+
+.terms-page .terms-hero-content h1 {
+  width: 100%;
+  margin: 0;
+
+  color: #fffaf3;
+
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 850;
+  line-height: 1.6;
+
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* SUBTITLE */
+
+.terms-page .terms-hero-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+  margin-top: 12px;
+}
+
+.terms-page .terms-hero-subtitle p {
+  margin: 0;
+
+  color: #f8eee3;
+
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 2;
+
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.terms-page .terms-subtitle-line {
+  flex-shrink: 0;
+
+  width: 75px;
+  height: 1px;
+
+  background: rgba(243, 235, 221, 0.55);
+}
+
+/* GOLD UNDERLINE */
+
+.terms-page .terms-hero-decoration-line {
+  width: 100%;
+  height: 2px;
+
+  margin-top: 32px;
+
+  background: linear-gradient(
+    to left,
+    #AD794B 0%,
+    #AD794B 75%,
+    transparent 100%
+  );
+}
+
+/* GOLD CURVE */
+
+.terms-page .terms-hero-gold-curve {
+  position: absolute;
+
+  top: 43%;
+  right: 0;
+
+  width: 52%;
+  height: 150px;
+
+  z-index: 1;
+
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* BOTTOM FADE */
+
+.terms-page .terms-hero-bottom-fade {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 105px;
+
+  z-index: 4;
+
+  pointer-events: none;
+
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 240, 220, 0.45) 55%,
+    #fff0dc 100%
+  );
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+  .terms-page .terms-hero {
+    height: 440px;
+  }
+
+  .terms-page .terms-hero-content {
+    top: 30%;
+    right: 6%;
+    width: 400px;
+    max-width: 48%;
+  }
+
+  .terms-page .terms-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .terms-page .terms-hero-subtitle p {
+    font-size: 14px;
+  }
+
+  .terms-page .terms-subtitle-line {
+    width: 45px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .terms-page .terms-hero {
+    height: 360px;
+  }
+
+  .terms-page .terms-hero-background {
+    background-position: center center;
+  }
+
+  .terms-page .terms-hero-overlay {
+    background: linear-gradient(
+      270deg,
+      rgba(30, 24, 14, 0.84) 0%,
+      rgba(30, 24, 14, 0.62) 55%,
+      rgba(30, 24, 14, 0.20) 100%
+    );
+  }
+
+  .terms-page .terms-hero-content {
+    top: 29%;
+    right: 6%;
+
+    width: 75%;
+    max-width: 75%;
+  }
+
+  .terms-page .terms-hero-content h1 {
+    font-size: 30px;
+  }
+
+  .terms-page .terms-hero-subtitle {
+    gap: 10px;
+  }
+
+  .terms-page .terms-hero-subtitle p {
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .terms-page .terms-subtitle-line {
+    width: 30px;
+  }
+
+  .terms-page .terms-hero-decoration-line {
+    margin-top: 20px;
+  }
+
+  .terms-page .terms-hero-gold-curve {
+    top: 48%;
+    width: 70%;
+    height: 100px;
+  }
+
+  .terms-page .terms-hero-bottom-fade {
+    height: 75px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .terms-page .terms-hero {
+    height: 300px;
+  }
+
+  .terms-page .terms-hero-content {
+    top: 27%;
+    right: 5%;
+    width: 85%;
+    max-width: 85%;
+  }
+
+  .terms-page .terms-hero-content h1 {
+    font-size: 25px;
+  }
+
+  .terms-page .terms-hero-subtitle p {
+    font-size: 11px;
+  }
+
+}
+
+
+/* =========================================
+   HERO FINAL ADJUSTMENTS
+========================================= */
+
+/* کوتاه کردن ارتفاع هیرو */
+
+.terms-page .terms-hero {
+  height: 460px;
+}
+
+/* انتقال نوشته‌ها به قسمت بالاتر */
+
+.terms-page .terms-hero-content {
+  top: 29% !important;
+  bottom: auto !important;
+  transform: none !important;
+}
+
+/* حذف خط کنار زیرعنوان */
+
+.terms-page .terms-subtitle-line {
+  display: none !important;
+}
+
+/* تنظیم فاصله زیرعنوان */
+
+.terms-page .terms-hero-subtitle {
+  margin-top: 8px;
+  justify-content: flex-start;
+}
+
+/* خط تزئینی زیر نوشته */
+
+.terms-page .terms-hero-decoration-line {
+  margin-top: 25px;
+  height: 2px;
+  background: linear-gradient(
+    to left,
+    #AD794B,
+    rgba(173, 121, 75, 0.65),
+    transparent
+  );
+}
+
+/* قوس طلایی حرفه‌ای‌تر */
+
+.terms-page .terms-hero-gold-curve {
+  top: 34%;
+  right: 0;
+  width: 58%;
+  height: 150px;
+  opacity: 0.9;
+  filter: drop-shadow(0 2px 5px rgba(173, 121, 75, 0.35));
+  pointer-events: none;
+}
+
+.terms-page .terms-hero-gold-curve path {
+  stroke: #AD794B;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* محوشدگی پایین هیرو */
+
+.terms-page .terms-hero-bottom-fade {
+  height: 85px;
+}
+
+/* تبلت */
+
+@media (max-width: 992px) {
+  .terms-page .terms-hero {
+    height: 400px;
+  }
+
+  .terms-page .terms-hero-content {
+    top: 27% !important;
+  }
+}
+
+/* موبایل */
+
+@media (max-width: 768px) {
+  .terms-page .terms-hero {
+    height: 340px;
+  }
+
+  .terms-page .terms-hero-content {
+    top: 25% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .terms-page .terms-hero {
+    height: 300px;
+  }
+}
+
+/* =========================================
+   HERO POSITION FIX
+========================================= */
+
+.terms-page .terms-hero {
+  height: 440px !important;
+}
+
+/* انتقال واقعی نوشته‌ها به بالا */
+
+.terms-page .terms-hero-content {
+  position: absolute !important;
+
+  top: 16% !important;
+  bottom: auto !important;
+
+  right: 7% !important;
+
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* عنوان */
+
+.terms-page .terms-hero-content h1 {
+  margin-bottom: 0 !important;
+}
+
+/* زیرعنوان */
+
+.terms-page .terms-hero-subtitle {
+  margin-top: 5px !important;
+}
+
+/* حذف خط کوچک کنار متن */
+
+.terms-page .terms-subtitle-line {
+  display: none !important;
+}
+
+/* خط زیر نوشته */
+
+.terms-page .terms-hero-decoration-line {
+  margin-top: 20px !important;
+  height: 2px;
+
+  background: linear-gradient(
+    to left,
+    #AD794B,
+    rgba(173, 121, 75, 0.6),
+    transparent
+  );
+}
+
+/* =========================================
+   GOLD CURVE ANIMATION
+========================================= */
+
+.terms-page .terms-hero-gold-curve {
+  position: absolute;
+
+  top: 30% !important;
+  right: 0;
+
+  width: 58%;
+  height: 150px;
+
+  overflow: visible;
+  pointer-events: none;
+
+  opacity: 1;
+}
+
+/* خط منحنی */
+
+.terms-page .terms-hero-gold-curve path {
+  fill: none;
+
+  stroke: #AD794B;
+  stroke-width: 2.4;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+
+  filter: drop-shadow(
+    0 0 5px rgba(173, 121, 75, 0.65)
+  );
+
+  animation:
+    termsCurveDraw 2.5s cubic-bezier(0.65, 0, 0.35, 1)
+    forwards;
+}
+
+/* رسم شدن تدریجی خط */
+
+@keyframes termsCurveDraw {
+  0% {
+    stroke-dashoffset: 1200;
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+  .terms-page .terms-hero {
+    height: 390px !important;
+  }
+
+  .terms-page .terms-hero-content {
+    top: 10% !important;
+    right: 6% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .terms-page .terms-hero {
+    height: 340px !important;
+  }
+
+  .terms-page .terms-hero-content {
+    top: 8% !important;
+    right: 6% !important;
+  }
+
+  .terms-page .terms-hero-gold-curve {
+    width: 75%;
+    height: 100px;
+    top: 35% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .terms-page .terms-hero {
+    height: 300px !important;
+  }
+
+  .terms-page .terms-hero-content {
+    top: 15% !important;
+  }
+}
+
+/* احترام به تنظیمات کاهش حرکت سیستم */
+
+@media (prefers-reduced-motion: reduce) {
+  .terms-page .terms-hero-gold-curve path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
