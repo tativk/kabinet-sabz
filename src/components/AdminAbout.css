@@ -1,0 +1,347 @@
+/* این فایل فقط تب درباره ما را تغییر می‌دهد. */
+.wd-main.wd-main-about {
+  padding: 8px clamp(14px, 1.65vw, 28px) 24px clamp(14px, 2.6vw, 42px);
+}
+
+.am-page {
+  --am-paper: #fcf8ef;
+  --am-line: #e8dfce;
+  --am-ink: #302c21;
+  --am-muted: #675f51;
+  --am-olive: #46572b;
+  --am-shadow: 0 2px 6px rgb(87 66 32 / 8%);
+  --am-radius: 15px;
+
+  color: var(--am-ink);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.am-page *, .am-page *::before, .am-page *::after { box-sizing: border-box; }
+.am-page :is(h1, h2, h3, p, dl, dd, figure) { margin: 0; }
+.am-page :is(button, select) { font: inherit; }
+.am-page svg { flex-shrink: 0; }
+.am-page :focus-visible { outline: 3px solid #9a622d; outline-offset: 3px; }
+
+/* عنوان در سمت راست، دکمهٔ پیش‌نمایش در سمت چپ. */
+.am-heading, .am-footer, .am-footer > div, .am-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.am-heading {
+  justify-content: space-between;
+  min-height: 60px;
+  margin-bottom: 12px;
+  padding-inline: clamp(0px, 2vw, 32px) clamp(0px, 4vw, 60px);
+}
+.am-heading-copy {
+  padding-inline-start: 51px;
+  background: var(--wd-leaf) right center / 45px auto no-repeat;
+}
+.am-heading h1 { font-size: clamp(1.35rem, 1.8vw, 1.85rem); line-height: 1.45; }
+.am-heading p { font-size: .84rem; }
+
+.am-page .am-button, .am-page .am-photo-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 13px;
+  min-height: 34px;
+  border: 1px solid #cfc5b1;
+  border-radius: 99px;
+  background: #fffaf0;
+  color: var(--am-ink);
+  text-decoration: none;
+  font-size: .81rem;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.am-page .am-preview { color: var(--am-olive); border-color: var(--am-olive); }
+.am-page .am-button:hover, .am-page .am-photo-action:hover { background: #edf0dd; }
+.am-page .am-primary { background: var(--am-olive); color: white; }
+.am-page .am-primary:hover { background: #334020; }
+
+/* ترتیب DOM و ترتیب دیداری هر دو از راست به چپ هستند. */
+.am-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.03fr) minmax(0, 1fr);
+  gap: clamp(12px, 1.2vw, 19px);
+}
+.am-card, .am-notice {
+  position: relative;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--am-line);
+  border-radius: var(--am-radius);
+  background: linear-gradient(130deg, #fffaf2, var(--am-paper));
+  box-shadow: var(--am-shadow);
+  scroll-margin-top: 12px;
+}
+.am-card:target { border-color: #84935f; }
+
+.am-page .am-tab {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 4px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 30px;
+  max-width: calc(100% - 12px);
+  padding: 3px 14px 4px 20px;
+  border-radius: 13px 9px 8px 20px;
+  background: linear-gradient(100deg, #586a35, #3c4b26);
+  color: #fffdf5;
+  font-size: clamp(.85rem, 1.02vw, 1rem);
+  line-height: 1.45;
+}
+.am-tab svg { font-size: 1.1em; }
+
+/* فقط متن پایینِ نوار عنوان می‌رود؛ تصویر از بالای کارت شروع می‌شود. */
+.am-copy { align-self: center; min-width: 0; padding-top: 24px; }
+.am-photo-card, .am-intro {
+  display: grid;
+  align-items: stretch;
+  gap: clamp(12px, 1.9vw, 30px);
+}
+.am-photo-card { grid-template-columns: minmax(0, 1fr) minmax(0, 32%); }
+.am-photo-card[id="founder"] { grid-template-columns: minmax(0, 1fr) minmax(0, 27%); }
+.am-photo-card[id="founder"], .am-photo-card[id="certificate"] { min-height: 212px; }
+.am-photo-card[id="story"], .am-values-card { min-height: 172px; }
+.am-photo-card[id="craft"], .am-cta { min-height: 132px; }
+
+.am-intro, .am-home { grid-column: 1 / -1; }
+.am-intro {
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, .74fr) minmax(0, 1fr);
+  min-height: 178px;
+  column-gap: clamp(16px, 3vw, 48px);
+}
+.am-intro-middle { align-self: center; min-width: 0; }
+.am-intro .am-copy .am-fields { gap: 18px; }
+
+.am-fields { display: grid; gap: 4px; min-width: 0; }
+.am-field {
+  display: grid;
+  grid-template-columns: minmax(68px, .33fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+}
+.am-field dt { font-size: .76rem; font-weight: 700; }
+.am-field dd, .am-home-text {
+  min-width: 0;
+  min-height: 26px;
+  padding: 3px 9px;
+  border: 1px solid #eae2d5;
+  border-radius: 5px;
+  background: #fdf9f1;
+  box-shadow: inset 0 1px 2px rgb(81 60 28 / 4%);
+  font-size: .81rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.am-fields-stacked .am-field { grid-template-columns: 1fr; gap: 2px; }
+.am-fields-stacked { gap: 7px; }
+.am-long summary { cursor: pointer; }
+.am-read-more { color: var(--am-olive); text-decoration: underline; }
+.am-long[open] .am-excerpt { display: none; }
+.am-long p { padding-top: 5px; }
+
+/* عکس مدرک کامل دیده می‌شود؛ عکس مؤسس و کارگاه قاب را پُر می‌کنند. */
+.am-photo {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  min-width: 0;
+  min-height: 96px;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid #e2d9c8;
+  border-radius: 10px;
+  background: #eae6d9;
+  box-shadow: var(--am-shadow);
+}
+.am-photo > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.am-document > img { object-fit: contain; padding: 5px 5px 35px; }
+.am-page .am-photo-action {
+  min-height: 27px;
+  padding: 3px 11px;
+  background: #fff9ebf2;
+  font-size: .72rem;
+  box-shadow: 0 1px 4px rgb(40 36 23 / 14%);
+}
+.am-empty {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 0;
+  color: #555d42;
+  text-align: center;
+}
+.am-empty > svg { font-size: 21px; }
+.am-empty strong { font-size: .8rem; }
+.am-empty small { font-size: .72rem; }
+.am-empty button {
+  padding: 1px 8px;
+  background: #fffbf2;
+  border: 1px solid #b7bba2;
+  border-radius: 5px;
+  color: var(--am-olive);
+  cursor: pointer;
+}
+
+.am-values-card { display: grid; padding-top: 42px; }
+.am-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 16px);
+}
+.am-values-heading { grid-column: 1 / -1; font-size: .8rem; }
+.am-values article {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 6px;
+  border: 1px solid var(--am-line);
+  border-radius: 9px;
+  background: #fcf8ef;
+  box-shadow: var(--am-shadow);
+  text-align: center;
+}
+.am-values article svg { color: var(--am-olive); font-size: 26px; }
+.am-values h3 { font-size: .88rem; }
+.am-values article p { font-size: .76rem; line-height: 1.65; }
+
+.am-cta {
+  display: grid;
+  grid-template-columns: minmax(80px, .32fr) minmax(0, 1fr);
+  gap: 10px;
+  padding-top: 36px;
+}
+.am-banner-label { align-self: center; font-size: .77rem; }
+.am-banner-label span { display: block; font-weight: 700; }
+.am-banner-label small { color: var(--am-muted); }
+.am-banner { min-height: 82px; box-shadow: none; }
+.am-banner.am-has-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgb(21 35 12 / 78%));
+}
+.am-banner-copy {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  align-self: stretch;
+  flex: 1;
+  padding: 4px 10px;
+  color: white;
+  text-align: center;
+}
+.am-banner-copy strong { font-size: clamp(.95rem, 1.35vw, 1.35rem); }
+.am-page .am-banner-copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #3a501e;
+  color: white;
+  font-size: .73rem;
+}
+
+.am-home {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 18px;
+  padding-top: 32px;
+}
+.am-home-text, .am-home-note { display: flex; align-items: center; }
+.am-home-note {
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: #e9ecd3;
+  color: #424e2c;
+  font-size: .79rem;
+}
+.am-mobile-jump { display: none; }
+.am-media { margin-top: 14px; padding-top: 40px; }
+.am-media nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.am-notice .am-button { margin-top: 10px; }
+.am-footer { justify-content: space-between; flex-wrap: wrap; margin-top: 15px; }
+.am-footer > span { color: var(--am-muted); font-size: .78rem; }
+.am-footer > div { flex-wrap: wrap; }
+
+/* تبلت: قبل از باریک شدن خانه‌های متن، کارت‌ها تک‌ستونی می‌شوند. */
+@media (max-width: 1050px) {
+  .am-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+  .am-heading { padding-inline: 0; }
+  .am-intro { column-gap: 16px; }
+  .am-field { grid-template-columns: minmax(72px, .32fr) minmax(0, 1fr); }
+  .am-values-card { min-height: 150px; }
+  .am-photo-card[id="craft"], .am-cta { min-height: 140px; }
+}
+
+/* موبایل: اول نام و محتوای هر بخش، بعد تصویر همان بخش. */
+@media (max-width: 680px) {
+  .wd-main.wd-main-about { padding: 10px 12px 20px; }
+  .am-heading { flex-wrap: wrap; margin-bottom: 10px; }
+  .am-heading-copy { padding-inline-start: 38px; background-size: 32px auto; }
+  .am-heading p { font-size: .76rem; }
+  .am-mobile-jump {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: .81rem;
+  }
+  .am-mobile-jump select {
+    min-height: 36px;
+    padding: 3px 9px;
+    border: 1px solid var(--am-line);
+    border-radius: 7px;
+    background: var(--am-paper);
+    color: var(--am-ink);
+  }
+  .am-intro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .am-intro .am-field { grid-template-columns: 1fr; gap: 2px; }
+  .am-intro-middle { padding-top: 24px; }
+  .am-intro > .am-photo { grid-column: 1 / -1; min-height: 156px; }
+  .am-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .am-home { grid-template-columns: 1fr; gap: 7px; }
+}
+@media (max-width: 480px) {
+  .am-photo-card, .am-photo-card[id="founder"], .am-intro, .am-cta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .am-intro-middle { padding-top: 0; }
+  .am-intro .am-copy .am-fields { gap: 5px; }
+  .am-photo-card > .am-photo { min-height: 160px; }
+  .am-photo-card > .am-document { min-height: 205px; }
+  .am-banner { min-height: 112px; }
+  .am-photo-action, .am-button { touch-action: manipulation; }
+}
