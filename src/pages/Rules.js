@@ -1,12 +1,12 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Rules.css";
 
-/* ==============================
-   DATA
-============================== */
+/* =====================================
+   RULES DATA
+===================================== */
 
 const termsData = [
   {
@@ -67,9 +67,9 @@ const termsData = [
   }
 ];
 
-/* ==============================
+/* =====================================
    ICONS
-============================== */
+===================================== */
 
 const icons = {
   document: (
@@ -116,9 +116,9 @@ const icons = {
   )
 };
 
-/* ==============================
-   TERMS ICON COMPONENT
-============================== */
+/* =====================================
+   TERMS ICON
+===================================== */
 
 function TermsIcon({ name }) {
   return (
@@ -138,17 +138,15 @@ function TermsIcon({ name }) {
   );
 }
 
-/* ==============================
-   HERO COMPONENT
-============================== */
+/* =====================================
+   HERO
+===================================== */
 
 function TermsHero() {
   const publicPath = process.env.PUBLIC_URL || "";
 
   return (
     <section className="terms-hero">
-
-      {/* BACKGROUND IMAGE */}
 
       <div
         className="terms-hero-background"
@@ -159,49 +157,23 @@ function TermsHero() {
         aria-label="آشپزخانه چوب سبز"
       />
 
-      {/* DARK OVERLAY */}
-
       <div className="terms-hero-overlay" />
-
-      {/* HERO CONTENT */}
 
       <div className="terms-hero-content">
 
-        <h1>
-          قوانین و مقررات
-        </h1>
+        <h1>قوانین و مقررات</h1>
 
         <div className="terms-hero-subtitle">
-
-          <span className="terms-subtitle-line" />
 
           <p>
             آشنایی با شرایط، ضوابط و قوانین مجموعه چوب سبز
           </p>
 
+          <span className="terms-subtitle-line" />
+
         </div>
 
-        <div className="terms-hero-decoration-line" />
-
       </div>
-
-      {/* GOLD CURVE */}
-
-      <svg
-        className="terms-hero-gold-curve"
-        viewBox="0 0 700 150"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 5 C170 5 220 65 390 100 C510 125 600 125 700 125"
-          fill="none"
-          stroke="#AD794B"
-          strokeWidth="2"
-        />
-      </svg>
-
-      {/* BOTTOM FADE */}
 
       <div className="terms-hero-bottom-fade" />
 
@@ -209,15 +181,15 @@ function TermsHero() {
   );
 }
 
-/* ==============================
-   INTRO COMPONENT
-============================== */
+/* =====================================
+   INTRODUCTION
+===================================== */
 
 function TermsIntro() {
   const publicPath = process.env.PUBLIC_URL || "";
 
   return (
-    <section className="terms-intro">
+    <section className="terms-intro terms-reveal">
 
       <div className="terms-intro-content">
 
@@ -248,14 +220,16 @@ function TermsIntro() {
   );
 }
 
-/* ==============================
-   ACCORDION ITEM COMPONENT
-============================== */
+/* =====================================
+   ACCORDION ITEM
+===================================== */
 
 function TermsAccordionItem({ item, isOpen, onToggle }) {
   return (
     <article
-      className={`terms-accordion-item ${isOpen ? "terms-open" : ""}`}
+      className={`terms-accordion-item ${
+        isOpen ? "terms-open" : ""
+      }`}
     >
 
       <button
@@ -297,17 +271,21 @@ function TermsAccordionItem({ item, isOpen, onToggle }) {
       <div
         id={`terms-content-${item.id}`}
         className="terms-accordion-panel"
-        hidden={!isOpen}
+        aria-hidden={!isOpen}
       >
 
-        <div className="terms-accordion-body">
+        <div className="terms-accordion-panel-inner">
 
-          {item.paragraphs.map((paragraph, index) => (
-            <p key={index}>
-              <span className="terms-content-bullet">✦</span>
-              {paragraph}
-            </p>
-          ))}
+          <div className="terms-accordion-body">
+
+            {item.paragraphs.map((paragraph, index) => (
+              <p key={index}>
+                <span className="terms-content-bullet">✦</span>
+                {paragraph}
+              </p>
+            ))}
+
+          </div>
 
         </div>
 
@@ -317,9 +295,9 @@ function TermsAccordionItem({ item, isOpen, onToggle }) {
   );
 }
 
-/* ==============================
-   ACCORDION COMPONENT
-============================== */
+/* =====================================
+   ACCORDION
+===================================== */
 
 function TermsAccordion() {
   const [activeItems, setActiveItems] = useState([]);
@@ -335,7 +313,7 @@ function TermsAccordion() {
   return (
     <section className="terms-rules">
 
-      <div className="terms-heading terms-rules-heading">
+      <div className="terms-heading terms-rules-heading terms-reveal">
         <h2>بخش‌های قوانین و مقررات</h2>
         <span className="terms-heading-line" />
       </div>
@@ -357,11 +335,47 @@ function TermsAccordion() {
   );
 }
 
-/* ==============================
+/* =====================================
    MAIN RULES PAGE
-============================== */
+===================================== */
 
 export default function Rules() {
+
+  useEffect(() => {
+    const elements = document.querySelectorAll(
+      ".terms-page .terms-reveal"
+    );
+
+    if (!("IntersectionObserver" in window)) {
+      elements.forEach((element) => {
+        element.classList.add("is-visible");
+      });
+
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+      }
+    );
+
+    elements.forEach((element) => {
+      observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main className="terms-page" dir="rtl">
 
@@ -382,4 +396,3 @@ export default function Rules() {
     </main>
   );
 }
-// m
