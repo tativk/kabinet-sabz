@@ -323,7 +323,6 @@ export function BlogHome({ params }) {
          <p>مطالب مفید و کاربردی دربارهٔ انتخاب شما</p>
         </div>
       </header>
-
       <div className="wb-shell wb-layout wb-layout--home">
         <main className="wb-main">
           <SearchBox query={query} category={category} />
@@ -423,7 +422,7 @@ export default function Weblog() {
   const slug = params.get("article");
   const item = articles.find((a) => a.slug === slug);
   return (
-    <>
+    <main>
       <Header />
       <div className="wb" dir="rtl" lang="fa">
         {!slug ? <BlogHome params={params} /> : item ? <ArticleDetails item={item} /> : (
@@ -433,7 +432,7 @@ export default function Weblog() {
         )}
       </div>
       <Footer />
-    </>
+    </main>
   );
 }
 

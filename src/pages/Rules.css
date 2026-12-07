@@ -1,6 +1,6 @@
 
 /* =====================================
-   TERMS PAGE
+   TERMS PAGE - VARIABLES & BASE
 ===================================== */
 
 .terms-page {
@@ -26,7 +26,6 @@
   box-sizing: border-box;
 }
 
-
 /* =====================================
    HERO
 ===================================== */
@@ -35,36 +34,45 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: 310px;
+  height: 535px;
   overflow: hidden;
-  background: var(--terms-green);
+  background: #2b1b14;
 }
 
 .terms-page .terms-hero-background {
   position: absolute;
   inset: 0;
-  z-index: 0;
-
+  z-index: -3;
   width: 100%;
   height: 100%;
-
   background-repeat: no-repeat;
   background-size: cover;
-  background-position: center 30%;
+  background-position: center center;
 }
 
-/* هاله تیره پشت نوشته‌های هیرو */
+.terms-page .terms-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background: linear-gradient(
+    270deg,
+    rgba(30, 24, 14, 0.76) 0%,
+    rgba(30, 24, 14, 0.55) 28%,
+    rgba(30, 24, 14, 0.2) 58%,
+    rgba(30, 24, 14, 0.05) 100%
+  );
+}
+
+/* DARK HALO */
 
 .terms-page .terms-hero::after {
   content: "";
   position: absolute;
-
   top: -10%;
   right: 0;
-
   width: 48%;
   height: 120%;
-
   z-index: 1;
   pointer-events: none;
 
@@ -84,94 +92,94 @@
 
 .terms-page .terms-hero-content {
   position: absolute;
+  top: 33%;
+  right: 7%;
+  z-index: 3;
 
-  top: 0;
-  right: 0;
-
-  width: 31%;
-  height: 100%;
-
-  z-index: 2;
+  width: 440px;
+  max-width: 42%;
 
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
 
-  padding: 20px 35px 45px;
-
-  text-align: center;
-  color: #fff1df;
+  text-align: right;
+  color: #fff;
 }
 
 .terms-page .terms-hero-content h1 {
   width: 100%;
   margin: 0;
 
-  color: #fff3e4;
+  color: #fffaf3;
+  font-size: 54px;
+  font-weight: 850;
+  line-height: 1.35;
 
-  font-size: clamp(28px, 3vw, 43px);
-  font-weight: 800;
-  line-height: 1.8;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
 
-  text-shadow:
-    0 2px 5px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(0, 0, 0, 0.35);
+  animation: termsHeroTitle 1s
+    cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.terms-page .terms-hero-decoration {
+/* SUBTITLE */
+
+.terms-page .terms-hero-subtitle {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 
+  gap: 18px;
   width: 100%;
-  gap: 12px;
-  margin: 10px 0;
+  margin-top: 12px;
 }
 
-.terms-page .terms-hero-decoration span:not(.terms-decoration-leaf) {
-  flex: 1;
-  height: 1px;
-  background: #c69a63;
-}
+.terms-page .terms-hero-subtitle p {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
 
-.terms-page .terms-decoration-leaf {
-  color: #d6a56d;
-  font-size: 27px;
-  line-height: 1;
-}
-
-.terms-page .terms-hero-content p {
-  width: 100%;
-  max-width: 430px;
-
-  margin: 8px 0 0;
-
-  color: #fff1df;
-  font-size: 13px;
+  color: #f8eee3;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 2.3;
+  line-height: 2;
 
-  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* HERO CURVE */
+/* STRAIGHT SUBTITLE LINE */
 
-.terms-page .terms-hero-curve {
+.terms-page .terms-subtitle-line {
+  display: block;
+  flex-shrink: 0;
+
+  width: 75px;
+  height: 1px;
+
+  background: rgba(243, 235, 221, 0.55);
+}
+
+/* BOTTOM FADE */
+
+.terms-page .terms-hero-bottom-fade {
   position: absolute;
-
-  bottom: -1px;
+  bottom: 0;
   left: 0;
 
-  display: block;
-
   width: 100%;
-  height: 75px;
+  height: 85px;
 
-  z-index: 3;
+  z-index: 4;
   pointer-events: none;
-}
 
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 240, 220, 0.45) 55%,
+    #fff0dc 100%
+  );
+}
 
 /* =====================================
    MAIN CONTAINER
@@ -187,7 +195,6 @@
   margin: 0 auto;
   padding: 25px 0 65px;
 }
-
 
 /* =====================================
    INTRODUCTION
@@ -212,18 +219,17 @@
 
   background: rgba(255, 248, 237, 0.48);
 
-  box-shadow:
-    0 3px 10px rgba(112, 73, 37, 0.035);
+  box-shadow: 0 3px 10px rgba(112, 73, 37, 0.035);
+
+  overflow: hidden;
 }
 
-/* متن مقدمه */
-
 .terms-page .terms-intro-content {
-  flex: 1;
-  min-width: 0;
-
   position: relative;
   z-index: 2;
+
+  flex: 1;
+  min-width: 0;
 
   text-align: right;
 }
@@ -231,8 +237,8 @@
 .terms-page .terms-heading {
   display: flex;
   align-items: center;
-
   gap: 22px;
+
   margin-bottom: 10px;
 }
 
@@ -240,7 +246,6 @@
   margin: 0;
 
   color: var(--terms-brown);
-
   font-size: 21px;
   font-weight: 800;
 }
@@ -252,7 +257,6 @@
   height: 1.5px;
 
   flex-shrink: 0;
-
   background: #94683d;
 }
 
@@ -260,42 +264,14 @@
   margin: 0;
 
   color: #533720;
-
   font-size: 14px;
   font-weight: 500;
   line-height: 2.4;
 }
 
-
 /* =====================================
    DECORATIVE LEAF
 ===================================== */
-
-/* محل قرارگیری برگ */
-
-.terms-page .terms-intro {
-  position: relative;
-  display: flex;
-  align-items: center;
-
-  width: 100%;
-  min-height: 155px;
-
-  padding: 22px 30px;
-  padding-left: 205px;
-
-  margin-bottom: 36px;
-
-  border: 1px solid var(--terms-border);
-  border-radius: 17px;
-
-  background: rgba(255, 248, 237, 0.48);
-
-  box-shadow: 0 3px 10px rgba(112, 73, 37, 0.035);
-
-  /* جلوگیری از نمایش برگ خارج از کادر */
-  overflow: hidden;
-}
 
 .terms-page .terms-leaf {
   position: absolute;
@@ -314,25 +290,9 @@
   justify-content: center;
 
   z-index: 1;
-
-  /* تصویر داخل محدوده والد کنترل می‌شود */
   overflow: visible;
-
   pointer-events: none;
 }
-
-.terms-page .terms-leaf img {
-  display: block;
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-  object-position: center;
-
-  transform: scale(1.3);
-}
-
-/* خود تصویر برگ */
 
 .terms-page .terms-leaf img {
   display: block;
@@ -348,8 +308,10 @@
   background: transparent;
   border: none;
   box-shadow: none;
-}
 
+  animation: termsLeafFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
 
 /* =====================================
    RULES SECTION
@@ -367,6 +329,19 @@
   font-size: 21px;
 }
 
+/* REMOVE DECORATIVE LINES BELOW HERO */
+
+.terms-page .terms-container .terms-heading-line {
+  display: none !important;
+}
+
+.terms-page .terms-container .terms-accordion-body {
+  border: none !important;
+}
+
+.terms-page .terms-container .terms-accordion-arrow {
+  border-right: none !important;
+}
 
 /* =====================================
    ACCORDION
@@ -375,16 +350,23 @@
 .terms-page .terms-accordion {
   display: flex;
   flex-direction: column;
+
   width: 100%;
 }
 
 .terms-page .terms-accordion-item {
+  position: relative;
+
   width: 100%;
   overflow: hidden;
 
   border: 1px solid var(--terms-border);
-
   background: rgba(255, 247, 234, 0.4);
+
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  filter: none;
 
   transition: background 0.25s ease;
 }
@@ -409,9 +391,12 @@
   background: rgba(255, 250, 240, 0.9);
 }
 
-/* دکمه */
+/* ACCORDION BUTTON */
 
 .terms-page .terms-accordion-button {
+  position: relative;
+  z-index: 2;
+
   width: 100%;
   min-height: 53px;
 
@@ -430,9 +415,17 @@
   text-align: right;
 
   cursor: pointer;
+
+  opacity: 1;
+  visibility: visible;
 }
 
-/* آیکون */
+.terms-page .terms-accordion-button:focus-visible {
+  outline: 2px solid #ad794b;
+  outline-offset: -3px;
+}
+
+/* ACCORDION ICON */
 
 .terms-page .terms-accordion-icon {
   width: 45px;
@@ -449,14 +442,17 @@
   background: #f3dfc2;
   color: #573419;
 
-  transition: background 0.25s ease;
+  transition:
+    background 0.3s ease,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .terms-page .terms-open .terms-accordion-icon {
   background: #ead0aa;
+  transform: rotate(-6deg);
 }
 
-/* عنوان */
+/* ACCORDION TITLE */
 
 .terms-page .terms-accordion-title {
   flex: 1;
@@ -470,7 +466,7 @@
   color: #4d2b16;
 }
 
-/* فلش */
+/* ACCORDION ARROW */
 
 .terms-page .terms-accordion-arrow {
   width: 78px;
@@ -482,31 +478,56 @@
   align-items: center;
   justify-content: center;
 
-  border-right: 1px solid #e8c9a3;
-
   color: #623d20;
 
-  transition: transform 0.3s ease;
+  transition: transform 0.45s
+    cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .terms-page .terms-open .terms-accordion-arrow {
   transform: rotate(180deg);
 }
 
-/* محتوای آکاردئون */
+/* ACCORDION PANEL */
 
 .terms-page .terms-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+
+  opacity: 0;
   padding: 0;
+
+  transition:
+    grid-template-rows 0.48s cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 0.35s ease;
 }
 
-.terms-page .terms-accordion-panel[hidden] {
-  display: none;
+.terms-page .terms-open .terms-accordion-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
+
+.terms-page .terms-accordion-panel-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ACCORDION CONTENT */
 
 .terms-page .terms-accordion-body {
   padding: 8px 80px 20px;
 
-  border-top: 1px solid rgba(226, 190, 148, 0.35);
+  transform: translateY(-10px);
+  opacity: 0;
+
+  transition:
+    transform 0.4s ease,
+    opacity 0.35s ease;
+}
+
+.terms-page .terms-open .terms-accordion-body {
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .terms-page .terms-accordion-body p {
@@ -519,6 +540,30 @@
   color: #725139;
   font-size: 13px;
   line-height: 2.2;
+
+  opacity: 0;
+  transform: translateY(8px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.4s ease;
+}
+
+.terms-page .terms-open .terms-accordion-body p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.terms-page .terms-open .terms-accordion-body p:nth-child(1) {
+  transition-delay: 0.08s;
+}
+
+.terms-page .terms-open .terms-accordion-body p:nth-child(2) {
+  transition-delay: 0.15s;
+}
+
+.terms-page .terms-open .terms-accordion-body p:nth-child(3) {
+  transition-delay: 0.22s;
 }
 
 .terms-page .terms-content-bullet {
@@ -526,20 +571,88 @@
   color: #b98b55;
 }
 
+/* =====================================
+   HERO ENTRY ANIMATION
+===================================== */
+
+@keyframes termsHeroTitle {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* =====================================
+   SCROLL REVEAL
+===================================== */
+
+.terms-page .terms-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  filter: blur(5px);
+
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.8s ease;
+}
+
+.terms-page .terms-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* =====================================
+   LEAF ANIMATION
+===================================== */
+
+@keyframes termsLeafFloat {
+  0%,
+  100% {
+    transform: scale(1.3) translateY(0);
+  }
+
+  50% {
+    transform: scale(1.3) translateY(-7px);
+  }
+}
 
 /* =====================================
    TABLET
 ===================================== */
 
 @media (max-width: 992px) {
-
   .terms-page .terms-hero {
-    height: 270px;
+    height: 460px;
   }
 
   .terms-page .terms-hero-content {
-    width: 38%;
-    padding: 15px 20px 40px;
+    top: 30%;
+    right: 6%;
+
+    width: 400px;
+    max-width: 48%;
+  }
+
+  .terms-page .terms-hero-content h1 {
+    font-size: 44px;
+  }
+
+  .terms-page .terms-hero-subtitle p {
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .terms-page .terms-subtitle-line {
+    width: 45px;
   }
 
   .terms-page .terms-hero::after {
@@ -560,27 +673,28 @@
     width: 145px;
     height: 125px;
   }
-
 }
-
 
 /* =====================================
    MOBILE
 ===================================== */
 
 @media (max-width: 768px) {
-
   .terms-page .terms-hero {
-    height: 240px;
+    height: 365px;
   }
 
   .terms-page .terms-hero-background {
-    background-position: center 30%;
+    background-position: center center;
   }
 
-  .terms-page .terms-hero-content {
-    width: 45%;
-    padding: 12px 14px 35px;
+  .terms-page .terms-hero-overlay {
+    background: linear-gradient(
+      270deg,
+      rgba(30, 24, 14, 0.84) 0%,
+      rgba(30, 24, 14, 0.62) 55%,
+      rgba(30, 24, 14, 0.2) 100%
+    );
   }
 
   .terms-page .terms-hero::after {
@@ -594,12 +708,36 @@
     );
   }
 
-  .terms-page .terms-hero-content h1 {
-    font-size: 25px;
+  .terms-page .terms-hero-content {
+    top: 25%;
+    right: 6%;
+
+    width: 85%;
+    max-width: 85%;
+
+    padding: 12px 14px 35px;
   }
 
-  .terms-page .terms-hero-content p {
-    font-size: 11px;
+  .terms-page .terms-hero-content h1 {
+    font-size: 34px;
+  }
+
+  .terms-page .terms-hero-subtitle {
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .terms-page .terms-hero-subtitle p {
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .terms-page .terms-subtitle-line {
+    width: 30px;
+  }
+
+  .terms-page .terms-hero-bottom-fade {
+    height: 75px;
   }
 
   .terms-page .terms-container {
@@ -625,49 +763,33 @@
   .terms-page .terms-leaf img {
     transform: scale(1.2);
   }
-
-  .terms-page .terms-hero-curve {
-    height: 50px;
-  }
-
 }
-
 
 /* =====================================
    SMALL MOBILE
 ===================================== */
 
 @media (max-width: 480px) {
-
   .terms-page .terms-hero {
-    height: 205px;
+    height: 320px;
   }
 
   .terms-page .terms-hero-content {
-    width: 49%;
+    top: 24%;
+    right: 5%;
+
+    width: 90%;
+    max-width: 90%;
+
     padding: 10px 8px 30px;
   }
 
-  .terms-page .terms-hero::after {
-    width: 65%;
-  }
-
   .terms-page .terms-hero-content h1 {
-    font-size: 21px;
+    font-size: 28px;
   }
 
-  .terms-page .terms-hero-content p {
-    font-size: 10px;
-    line-height: 2;
-  }
-
-  .terms-page .terms-hero-decoration {
-    gap: 7px;
-    margin: 5px 0 8px;
-  }
-
-  .terms-page .terms-hero-curve {
-    height: 38px;
+  .terms-page .terms-hero-subtitle p {
+    font-size: 11px;
   }
 
   .terms-page .terms-container {
@@ -678,10 +800,8 @@
 
   .terms-page .terms-intro {
     min-height: 125px;
-
     padding: 12px;
     padding-left: 100px;
-
     margin-bottom: 27px;
   }
 
@@ -691,10 +811,6 @@
 
   .terms-page .terms-heading h2 {
     font-size: 17px;
-  }
-
-  .terms-page .terms-heading-line {
-    width: 30px;
   }
 
   .terms-page .terms-intro-content p {
@@ -748,564 +864,29 @@
     font-size: 11px;
     line-height: 2;
   }
-
 }
 
-
-/* =========================================
-   RULES HERO - FAQ STYLE
-========================================= */
-
-.terms-page .terms-hero {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  height: 560px;
-  overflow: hidden;
-  background: #2B1B14;
-}
-
-/* BACKGROUND IMAGE */
-
-.terms-page .terms-hero-background {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-
-  width: 100%;
-  height: 100%;
-
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center center;
-}
-
-/* DARK OVERLAY */
-
-.terms-page .terms-hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-
-  background:
-    linear-gradient(
-      270deg,
-      rgba(30, 24, 14, 0.76) 0%,
-      rgba(30, 24, 14, 0.55) 28%,
-      rgba(30, 24, 14, 0.20) 58%,
-      rgba(30, 24, 14, 0.05) 100%
-    );
-}
-
-/* HERO CONTENT */
-
-.terms-page .terms-hero-content {
-  position: absolute;
-
-  top: 31%;
-  right: 7%;
-
-  z-index: 3;
-
-  width: 440px;
-  max-width: 42%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-
-  text-align: right;
-  color: #fff;
-}
-
-/* TITLE */
-
-.terms-page .terms-hero-content h1 {
-  width: 100%;
-  margin: 0;
-
-  color: #fffaf3;
-
-  font-size: clamp(36px, 4vw, 52px);
-  font-weight: 850;
-  line-height: 1.6;
-
-  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.4);
-}
-
-/* SUBTITLE */
-
-.terms-page .terms-hero-subtitle {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-
-  width: 100%;
-  margin-top: 12px;
-}
-
-.terms-page .terms-hero-subtitle p {
-  margin: 0;
-
-  color: #f8eee3;
-
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 2;
-
-  white-space: nowrap;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.terms-page .terms-subtitle-line {
-  flex-shrink: 0;
-
-  width: 75px;
-  height: 1px;
-
-  background: rgba(243, 235, 221, 0.55);
-}
-
-/* GOLD UNDERLINE */
-
-.terms-page .terms-hero-decoration-line {
-  width: 100%;
-  height: 2px;
-
-  margin-top: 32px;
-
-  background: linear-gradient(
-    to left,
-    #AD794B 0%,
-    #AD794B 75%,
-    transparent 100%
-  );
-}
-
-/* GOLD CURVE */
-
-.terms-page .terms-hero-gold-curve {
-  position: absolute;
-
-  top: 43%;
-  right: 0;
-
-  width: 52%;
-  height: 150px;
-
-  z-index: 1;
-
-  overflow: visible;
-  pointer-events: none;
-}
-
-/* BOTTOM FADE */
-
-.terms-page .terms-hero-bottom-fade {
-  position: absolute;
-
-  bottom: 0;
-  left: 0;
-
-  width: 100%;
-  height: 105px;
-
-  z-index: 4;
-
-  pointer-events: none;
-
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(255, 240, 220, 0.45) 55%,
-    #fff0dc 100%
-  );
-}
-
-/* =========================================
-   TABLET
-========================================= */
-
-@media (max-width: 992px) {
-
-  .terms-page .terms-hero {
-    height: 440px;
-  }
-
-  .terms-page .terms-hero-content {
-    top: 30%;
-    right: 6%;
-    width: 400px;
-    max-width: 48%;
-  }
-
-  .terms-page .terms-hero-content h1 {
-    font-size: 36px;
-  }
-
-  .terms-page .terms-hero-subtitle p {
-    font-size: 14px;
-  }
-
-  .terms-page .terms-subtitle-line {
-    width: 45px;
-  }
-
-}
-
-/* =========================================
-   MOBILE
-========================================= */
-
-@media (max-width: 768px) {
-
-  .terms-page .terms-hero {
-    height: 360px;
-  }
-
-  .terms-page .terms-hero-background {
-    background-position: center center;
-  }
-
-  .terms-page .terms-hero-overlay {
-    background: linear-gradient(
-      270deg,
-      rgba(30, 24, 14, 0.84) 0%,
-      rgba(30, 24, 14, 0.62) 55%,
-      rgba(30, 24, 14, 0.20) 100%
-    );
-  }
-
-  .terms-page .terms-hero-content {
-    top: 29%;
-    right: 6%;
-
-    width: 75%;
-    max-width: 75%;
-  }
-
-  .terms-page .terms-hero-content h1 {
-    font-size: 30px;
-  }
-
-  .terms-page .terms-hero-subtitle {
-    gap: 10px;
-  }
-
-  .terms-page .terms-hero-subtitle p {
-    font-size: 12px;
-    white-space: normal;
-  }
-
-  .terms-page .terms-subtitle-line {
-    width: 30px;
-  }
-
-  .terms-page .terms-hero-decoration-line {
-    margin-top: 20px;
-  }
-
-  .terms-page .terms-hero-gold-curve {
-    top: 48%;
-    width: 70%;
-    height: 100px;
-  }
-
-  .terms-page .terms-hero-bottom-fade {
-    height: 75px;
-  }
-
-}
-
-/* =========================================
-   SMALL MOBILE
-========================================= */
-
-@media (max-width: 480px) {
-
-  .terms-page .terms-hero {
-    height: 300px;
-  }
-
-  .terms-page .terms-hero-content {
-    top: 27%;
-    right: 5%;
-    width: 85%;
-    max-width: 85%;
-  }
-
-  .terms-page .terms-hero-content h1 {
-    font-size: 25px;
-  }
-
-  .terms-page .terms-hero-subtitle p {
-    font-size: 11px;
-  }
-
-}
-
-
-/* =========================================
-   HERO FINAL ADJUSTMENTS
-========================================= */
-
-/* کوتاه کردن ارتفاع هیرو */
-
-.terms-page .terms-hero {
-  height: 460px;
-}
-
-/* انتقال نوشته‌ها به قسمت بالاتر */
-
-.terms-page .terms-hero-content {
-  top: 29% !important;
-  bottom: auto !important;
-  transform: none !important;
-}
-
-/* حذف خط کنار زیرعنوان */
-
-.terms-page .terms-subtitle-line {
-  display: none !important;
-}
-
-/* تنظیم فاصله زیرعنوان */
-
-.terms-page .terms-hero-subtitle {
-  margin-top: 8px;
-  justify-content: flex-start;
-}
-
-/* خط تزئینی زیر نوشته */
-
-.terms-page .terms-hero-decoration-line {
-  margin-top: 25px;
-  height: 2px;
-  background: linear-gradient(
-    to left,
-    #AD794B,
-    rgba(173, 121, 75, 0.65),
-    transparent
-  );
-}
-
-/* قوس طلایی حرفه‌ای‌تر */
-
-.terms-page .terms-hero-gold-curve {
-  top: 34%;
-  right: 0;
-  width: 58%;
-  height: 150px;
-  opacity: 0.9;
-  filter: drop-shadow(0 2px 5px rgba(173, 121, 75, 0.35));
-  pointer-events: none;
-}
-
-.terms-page .terms-hero-gold-curve path {
-  stroke: #AD794B;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* محوشدگی پایین هیرو */
-
-.terms-page .terms-hero-bottom-fade {
-  height: 85px;
-}
-
-/* تبلت */
-
-@media (max-width: 992px) {
-  .terms-page .terms-hero {
-    height: 400px;
-  }
-
-  .terms-page .terms-hero-content {
-    top: 27% !important;
-  }
-}
-
-/* موبایل */
-
-@media (max-width: 768px) {
-  .terms-page .terms-hero {
-    height: 340px;
-  }
-
-  .terms-page .terms-hero-content {
-    top: 25% !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .terms-page .terms-hero {
-    height: 300px;
-  }
-}
-
-/* =========================================
-   HERO POSITION FIX
-========================================= */
-
-.terms-page .terms-hero {
-  height: 440px !important;
-}
-
-/* انتقال واقعی نوشته‌ها به بالا */
-
-.terms-page .terms-hero-content {
-  position: absolute !important;
-
-  top: 16% !important;
-  bottom: auto !important;
-
-  right: 7% !important;
-
-  transform: none !important;
-  margin: 0 !important;
-}
-
-/* عنوان */
-
-.terms-page .terms-hero-content h1 {
-  margin-bottom: 0 !important;
-}
-
-/* زیرعنوان */
-
-.terms-page .terms-hero-subtitle {
-  margin-top: 5px !important;
-}
-
-/* حذف خط کوچک کنار متن */
-
-.terms-page .terms-subtitle-line {
-  display: none !important;
-}
-
-/* خط زیر نوشته */
-
-.terms-page .terms-hero-decoration-line {
-  margin-top: 20px !important;
-  height: 2px;
-
-  background: linear-gradient(
-    to left,
-    #AD794B,
-    rgba(173, 121, 75, 0.6),
-    transparent
-  );
-}
-
-/* =========================================
-   GOLD CURVE ANIMATION
-========================================= */
-
-.terms-page .terms-hero-gold-curve {
-  position: absolute;
-
-  top: 30% !important;
-  right: 0;
-
-  width: 58%;
-  height: 150px;
-
-  overflow: visible;
-  pointer-events: none;
-
-  opacity: 1;
-}
-
-/* خط منحنی */
-
-.terms-page .terms-hero-gold-curve path {
-  fill: none;
-
-  stroke: #AD794B;
-  stroke-width: 2.4;
-
-  stroke-linecap: round;
-  stroke-linejoin: round;
-
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
-
-  filter: drop-shadow(
-    0 0 5px rgba(173, 121, 75, 0.65)
-  );
-
-  animation:
-    termsCurveDraw 2.5s cubic-bezier(0.65, 0, 0.35, 1)
-    forwards;
-}
-
-/* رسم شدن تدریجی خط */
-
-@keyframes termsCurveDraw {
-  0% {
-    stroke-dashoffset: 1200;
-    opacity: 0;
-  }
-
-  15% {
-    opacity: 1;
-  }
-
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 992px) {
-  .terms-page .terms-hero {
-    height: 390px !important;
-  }
-
-  .terms-page .terms-hero-content {
-    top: 10% !important;
-    right: 6% !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .terms-page .terms-hero {
-    height: 340px !important;
-  }
-
-  .terms-page .terms-hero-content {
-    top: 8% !important;
-    right: 6% !important;
-  }
-
-  .terms-page .terms-hero-gold-curve {
-    width: 75%;
-    height: 100px;
-    top: 35% !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .terms-page .terms-hero {
-    height: 300px !important;
-  }
-
-  .terms-page .terms-hero-content {
-    top: 15% !important;
-  }
-}
-
-/* احترام به تنظیمات کاهش حرکت سیستم */
+/* =====================================
+   REDUCED MOTION
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .terms-page .terms-hero-gold-curve path {
-    animation: none;
-    stroke-dashoffset: 0;
+  .terms-page *,
+  .terms-page *::before,
+  .terms-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .terms-page .terms-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .terms-page .terms-accordion-panel {
+    transition: none;
   }
 }
-

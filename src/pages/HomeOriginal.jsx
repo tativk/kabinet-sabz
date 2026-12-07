@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { FiHeart } from "react-icons/fi";
@@ -6,10 +7,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./HomeOriginal.css";
 
+const SLIDE_INTERVAL = 6500;
 
-const SLIDE_INTERVAL = 4000; 
-
-// فعلاً هر پنج اسلاید یک عکس دارند؛ بعداً عوض کنید
 const slides = [
   {
     id: 1,
@@ -72,7 +71,7 @@ const categories = [
   { id: 6, title: "میز و صندلی", image: "./moble.jpg", link: "" },
   { id: 7, title: "دکور چوبی", image: "./decore.jpg", link: "" },
   { id: 8, title: "اکسسوری چوبی", image: "./saat.jpg", link: "" },
-]; 
+];
 
 const bestSellers = [
   { id: 1, title: "میز تلویزیون مدرن", rating: 4.8, price: "۸,۹۹۰,۰۰۰", oldPrice: "۹,۹۹۰,۰۰۰", image: "/product/mizteleviz.png", link: "" },
@@ -81,7 +80,7 @@ const bestSellers = [
   { id: 4, title: "کمد چوبی مدرن", rating: 4.5, price: "۱,۹۹۰,۰۰۰", oldPrice: "۹۹۰,۰۰۰", image: "/product/komodeghobi.png", link: "" },
   { id: 5, title: "قفسه دیواری مینیمال", rating: 4.7, price: "۱,۹۹۰,۰۰۰", oldPrice: "۲,۹۹۰,۰۰۰", image: "/product/ghafase.png", link: "" },
   { id: 6, title: "میز نهارخوری چوبی", rating: 4.8, price: "۱,۹۹۰,۰۰۰", oldPrice: "۲,۹۹۰,۰۰۰", image: "/product/mizenahar.png", link: "" },
-]; // TODO: image و link هر محصول؛ قیمت‌ها نمونه هستند
+];
 
 const promoBanners = [
   {
@@ -90,7 +89,7 @@ const promoBanners = [
     title: "مشاوره تخصصی طراحی و خرید",
     text: "برای انتخاب بهتر، با کارشناسان ما در ارتباط باشید.",
     buttonText: "درخواست مشاوره",
-    image: "./moshaver.png", 
+    image: "./moshaver.png",
     link: "/Contact",
   },
   {
@@ -99,23 +98,18 @@ const promoBanners = [
     title: "رنگ مناسب، زیبایی بیشتر",
     text: "با کاتالوگ رنگ چوب سبز، رنگ دلخواه خود را انتخاب کنید.",
     buttonText: "مشاهده کاتالوگ رنگ",
-    image: "./paletcolor.png", 
+    image: "./paletcolor.png",
     link: "/Sample",
   },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  کامپوننت‌های کمکی                                                  */
-/* ------------------------------------------------------------------ */
-
-// لینک خالی را به "#" تبدیل می‌کند تا تا زمان جایگذاری خطا ندهد
 const to = (link) => link || "#";
 
 function LeafIcon() {
   return (
     <svg className="leaf-icon" viewBox="0 0 24 24" aria-hidden="true">
       <path
-        d="M20 4C10 4 4 9 4 16c0 1.5.4 2.8 1 4 1.2-4 4-7 8-9-3 3-5 6-5.800 9.500C16 20 20 14 20 4z"
+        d="M20 4C10 4 4 9 4 16c0 1.5.4 2.8 1 4 1.2-4 4-7 8-9-3 3-5 6-5.8 9.5C16 20 20 14 20 4z"
         fill="currentColor"
       />
     </svg>
@@ -155,6 +149,7 @@ function Stars({ rating }) {
 
 function ProductCard({ product }) {
   const [liked, setLiked] = useState(false);
+
   return (
     <article className="product-card">
       <button
@@ -166,15 +161,21 @@ function ProductCard({ product }) {
       >
         {liked ? <FaHeart /> : <FiHeart />}
       </button>
+
       <Link to={to(product.link)} className="product-card__link">
         <div className="product-card__img">
-          {product.image && <img src={product.image} alt={product.title} loading="lazy" />}
+          {product.image && (
+            <img src={product.image} alt={product.title} loading="lazy" />
+          )}
         </div>
+
         <h3 className="product-card__title">{product.title}</h3>
+
         <div className="product-card__rating">
           <Stars rating={product.rating} />
           <span className="product-card__score">({product.rating})</span>
         </div>
+
         <div className="product-card__prices">
           <span className="product-card__price">{product.price} تومان</span>
           <del className="product-card__old">{product.oldPrice}</del>
@@ -184,58 +185,65 @@ function ProductCard({ product }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  صفحه اصلی                                                          */
-/* ------------------------------------------------------------------ */
-
 export default function Home() {
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
 
-  const next = useCallback(
-  () => setCurrent((i) => (i - 1 + slides.length) % slides.length),
-  []
-);
+  const next = useCallback(() => {
+    setCurrent((i) => (i + 1) % slides.length);
+  }, []);
 
-const prev = useCallback(
-  () => setCurrent((i) => (i + 1) % slides.length),
-  []
-);
+  const prev = useCallback(() => {
+    setCurrent((i) => (i - 1 + slides.length) % slides.length);
+  }, []);
 
-  // تغییر خودکار اسلاید هر 5 ثانیه
   useEffect(() => {
     if (paused) return undefined;
-    const timer = setInterval(next, SLIDE_INTERVAL);
-    return () => clearInterval(timer);
-  }, [paused, next, current]);
+
+    const timer = setTimeout(next, SLIDE_INTERVAL);
+
+    return () => clearTimeout(timer);
+  }, [paused, current, next]);
 
   return (
     <>
       <Header />
 
       <main className="home" dir="rtl">
-        {/* ---------------- هیرو / اسلایدر ---------------- */}
+
+        {/* HERO */}
         <section
           className="hero"
           aria-roledescription="carousel"
-          aria-label="اسلایدر اصلی"
+          aria-label="اسلایدر محصولات"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="hero__track" style={{ transform: `translateX(${current * 100}%)` }}>
-            {slides.map((s) => (
-              <div className="hero__slide" key={s.id} aria-hidden={s.id - 1 !== current}>
+          <div
+            className="hero__track"
+            style={{ transform: `translateX(${current * 100}%)` }}
+          >
+            {slides.map((s, i) => (
+              <div
+                className="hero__slide"
+                key={s.id}
+                aria-hidden={i !== current}
+              >
                 <img className="hero__bg" src={s.image} alt="" />
+
                 <div className="hero__content">
                   <span className="hero__badge">
                     <LeafIcon />
                     {s.badge}
                   </span>
+
                   <h1 className="hero__title">
                     <span className="hero__title-main">{s.titleMain}</span>
                     <span className="hero__title-sub">{s.titleSub}</span>
                   </h1>
+
                   <p className="hero__text">{s.text}</p>
+
                   <Link to={to(s.link)} className="btn">
                     {s.buttonText}
                     <Arrow dir="left" />
@@ -245,10 +253,21 @@ const prev = useCallback(
             ))}
           </div>
 
-          <button type="button" className="hero__nav hero__nav--next" onClick={next} aria-label="اسلاید بعدی">
+          <button
+            type="button"
+            className="hero__nav hero__nav--next"
+            onClick={next}
+            aria-label="اسلاید بعدی"
+          >
             <Arrow dir="right" />
           </button>
-          <button type="button" className="hero__nav hero__nav--prev" onClick={prev} aria-label="اسلاید قبلی">
+
+          <button
+            type="button"
+            className="hero__nav hero__nav--prev"
+            onClick={prev}
+            aria-label="اسلاید قبلی"
+          >
             <Arrow dir="left" />
           </button>
 
@@ -267,11 +286,12 @@ const prev = useCallback(
           </div>
         </section>
 
-        {/* ---------------- دسته‌بندی محصولات ---------------- */}
+        {/* دسته‌بندی محصولات */}
         <section className="section container">
           <h2 className="section-heading section-heading--center">
             <span>دسته‌بندی محصولات</span>
           </h2>
+
           <div className="categories">
             {categories.map((c) => (
               <Link to={to(c.link)} className="category-card" key={c.id}>
@@ -284,18 +304,20 @@ const prev = useCallback(
           </div>
         </section>
 
-        {/* ---------------- محصولات پرفروش ---------------- */}
+        {/* محصولات پرفروش */}
         <section className="section container">
           <div className="best__head">
             <h2 className="section-heading">
               <LeafIcon />
               <span>محصولات پرفروش</span>
             </h2>
+
             <Link to="/products" className="btn btn--sm">
               مشاهده همه محصولات
               <Arrow dir="left" />
             </Link>
           </div>
+
           <div className="products">
             {bestSellers.map((p) => (
               <ProductCard key={p.id} product={p} />
@@ -303,28 +325,29 @@ const prev = useCallback(
           </div>
         </section>
 
-        {/* ---------------- بنرهای پایین ---------------- */}
+        {/* بنرهای پایین */}
         <section className="section container promos">
           {promoBanners.map((b) => (
             <div className={`promo ${b.className}`} key={b.id}>
               <div className="promo__body">
                 <h2 className="promo__title">{b.title}</h2>
                 <p className="promo__text">{b.text}</p>
+
                 <Link to={to(b.link)} className="btn">
                   {b.buttonText}
                   <Arrow dir="left" />
                 </Link>
               </div>
+
               <div className="promo__img">
                 {b.image && <img src={b.image} alt="" loading="lazy" />}
               </div>
             </div>
           ))}
         </section>
-              <Footer />
 
+        <Footer />
       </main>
-
     </>
   );
 }
