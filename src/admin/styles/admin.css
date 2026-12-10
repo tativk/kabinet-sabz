@@ -349,22 +349,6 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-@font-face {
-  font-family: "Dana";
-  src: url("../../../public/fonts/dana/dana-fanum-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Dana";
-  src: url("../../../public/fonts/dana/dana-fanum-bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
   background: #b87543;
   border: 1px solid var(--gs-card);
 }
@@ -408,5 +392,393 @@
 
   .gs-admin-page-heading h1 {
     font-size: 27px;
+  }
+}
+/* ================================
+   Responsive admin shell
+   ================================ */
+.gs-admin-mobile-nav,
+.gs-admin-mobile-drawer-layer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .gs-admin {
+    min-height: 100dvh;
+  }
+
+  .gs-admin-shell,
+  .gs-admin-main {
+    min-height: 100dvh;
+  }
+
+  .gs-admin-sidebar {
+    display: none;
+  }
+
+  .gs-admin-main {
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .gs-admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 62px;
+    padding: 0 22px;
+  }
+
+  .gs-admin-header-right,
+  .gs-admin-header-left {
+    gap: 12px;
+  }
+
+  .gs-admin-mobile-menu-button {
+    display: grid !important;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: var(--gs-green-light);
+    color: var(--gs-green);
+  }
+
+  .gs-admin-content {
+    max-width: none;
+    padding: 22px 22px 108px;
+  }
+
+  .gs-admin-mobile-nav {
+    position: fixed;
+    z-index: 80;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: 70px;
+    padding: 7px 8px max(7px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--gs-border);
+    background: rgba(255, 254, 250, 0.97);
+    box-shadow: 0 -5px 22px rgba(40, 44, 34, 0.06);
+    backdrop-filter: blur(14px);
+  }
+
+  .gs-admin-mobile-nav a,
+  .gs-admin-mobile-nav button {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gs-muted);
+    text-decoration: none;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .gs-admin-mobile-nav a span,
+  .gs-admin-mobile-nav button span {
+    max-width: 100%;
+    overflow: hidden;
+    color: inherit;
+    font-size: 10px;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .gs-admin-mobile-nav a.gs-mobile-active,
+  .gs-admin-mobile-nav button.gs-mobile-active {
+    color: var(--gs-green);
+    font-weight: 700;
+  }
+
+  .gs-admin-mobile-drawer-layer {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: block;
+  }
+
+  .gs-admin-mobile-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(24, 30, 22, 0.38);
+  }
+
+  .gs-admin-mobile-drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min( min(340px, 88vw), 100% );
+    display: flex;
+    flex-direction: column;
+    padding: 18px 16px max(22px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: var(--gs-card);
+    box-shadow: -12px 0 36px rgba(24, 30, 22, 0.16);
+  }
+
+  .gs-admin-mobile-drawer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 66px;
+    margin-bottom: 14px;
+    padding: 0 14px;
+    border-radius: 13px;
+    background: var(--gs-green-dark);
+    color: #fffefa;
+  }
+
+  .gs-admin-mobile-drawer-heading div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .gs-admin-mobile-drawer-heading strong {
+    font-size: 20px;
+  }
+
+  .gs-admin-mobile-drawer-heading span {
+    color: #d8ddcf;
+    font-size: 11px;
+  }
+
+  .gs-admin-mobile-drawer-heading button {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+  }
+
+  .gs-admin-mobile-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .gs-admin-mobile-drawer-links section {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 13px;
+  }
+
+  .gs-admin-mobile-drawer-links h3 {
+    margin: 0 0 4px;
+    padding: 0 12px;
+    color: var(--gs-muted);
+    font-size: 12px;
+  }
+
+  .gs-admin-mobile-drawer-links a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--gs-text);
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .gs-admin-mobile-drawer-links a.active {
+    background: var(--gs-green-light);
+    color: var(--gs-green);
+    font-weight: 700;
+  }
+
+  /* Shared mobile layout safety for every admin page */
+  .gs-admin-content > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .gs-admin .gs-admin-dashboard-stats,
+  .gs-admin .gs-portfolio-grid,
+  .gs-admin .gs-products-grid,
+  .gs-admin .gs-colors-grid,
+  .gs-admin .gs-services-small-grid {
+    min-width: 0;
+  }
+
+  .gs-admin .gs-admin-dashboard-table-wrap,
+  .gs-admin .gs-orders-table-wrap,
+  .gs-admin .gs-journal-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gs-admin .gs-admin-dashboard-table,
+  .gs-admin .gs-orders-table,
+  .gs-admin .gs-journal-table {
+    max-width: none;
+  }
+
+  .gs-admin input,
+  .gs-admin textarea,
+  .gs-admin select {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .gs-admin-header {
+    height: 58px;
+    padding: 0 15px;
+  }
+
+  .gs-admin-breadcrumb {
+    gap: 7px;
+    font-size: 12px;
+  }
+
+  .gs-admin-breadcrumb strong {
+    font-size: 13px;
+  }
+
+  .gs-admin-header-left {
+    gap: 8px;
+  }
+
+  .gs-admin-mobile-menu-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gs-admin-notification {
+    width: 30px;
+  }
+
+  .gs-admin-content {
+    padding: 17px 14px 105px;
+  }
+
+  .gs-admin-page-heading {
+    margin-bottom: 19px;
+  }
+
+  .gs-admin-page-heading h1 {
+    font-size: 25px;
+    line-height: 1.45;
+  }
+
+  .gs-admin-page-heading p {
+    font-size: 13px;
+  }
+
+  .gs-admin-mobile-nav {
+    min-height: 66px;
+  }
+}
+
+@media (max-width: 380px) {
+  .gs-admin-content {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .gs-admin-breadcrumb strong {
+    font-size: 12px;
+  }
+
+  .gs-admin-mobile-nav a span,
+  .gs-admin-mobile-nav button span {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gs-admin .gs-admin-dashboard,
+  .gs-admin .gs-admin-requests,
+  .gs-admin .gs-admin-orders,
+  .gs-admin .gs-admin-inbox,
+  .gs-admin .gs-admin-services,
+  .gs-admin .gs-admin-portfolio,
+  .gs-admin .gs-admin-colors,
+  .gs-admin .gs-admin-products,
+  .gs-admin .gs-admin-request-detail,
+  .gs-admin .gs-pages,
+  .gs-admin .gs-journal,
+  .gs-admin .gs-faq,
+  .gs-admin .gs-policies,
+  .gs-admin .gs-commerce {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .gs-admin .gs-requests-tabs,
+  .gs-admin .gs-orders-tabs,
+  .gs-admin .gs-inbox-tabs,
+  .gs-admin .gs-services-tabs,
+  .gs-admin .gs-colors-tabs,
+  .gs-admin .gs-products-filters,
+  .gs-admin .gs-portfolio-filters,
+  .gs-admin .gs-pages-tabs,
+  .gs-admin .gs-journal-tabs,
+  .gs-admin .gs-faq-filters,
+  .gs-admin .gs-policies-tabs,
+  .gs-admin .gs-commerce-tabs,
+  .gs-admin .gs-request-detail-tabs {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .gs-admin .gs-requests-tabs::-webkit-scrollbar,
+  .gs-admin .gs-orders-tabs::-webkit-scrollbar,
+  .gs-admin .gs-inbox-tabs::-webkit-scrollbar,
+  .gs-admin .gs-services-tabs::-webkit-scrollbar,
+  .gs-admin .gs-colors-tabs::-webkit-scrollbar,
+  .gs-admin .gs-products-filters::-webkit-scrollbar,
+  .gs-admin .gs-portfolio-filters::-webkit-scrollbar,
+  .gs-admin .gs-pages-tabs::-webkit-scrollbar,
+  .gs-admin .gs-journal-tabs::-webkit-scrollbar,
+  .gs-admin .gs-faq-filters::-webkit-scrollbar,
+  .gs-admin .gs-policies-tabs::-webkit-scrollbar,
+  .gs-admin .gs-commerce-tabs::-webkit-scrollbar,
+  .gs-admin .gs-request-detail-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gs-admin .gs-color-editor,
+  .gs-admin .gs-service-editor,
+  .gs-admin .gs-commerce-editor,
+  .gs-admin .gs-faq-editor-card,
+  .gs-admin .gs-faq-list-card,
+  .gs-admin .gs-pages-editor,
+  .gs-admin .gs-pages-structure,
+  .gs-admin .gs-policies-editor,
+  .gs-admin .gs-policies-library,
+  .gs-admin .gs-request-info-card,
+  .gs-admin .gs-request-timeline-card,
+  .gs-admin .gs-request-extra-card {
+    min-width: 0;
+    max-width: 100%;
   }
 }
