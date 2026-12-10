@@ -1,0 +1,28 @@
+.gs-admin {
+  --gs-bg: #f6f4ed;
+  --gs-sidebar-bg: #f0efe5;
+  --gs-card: #fffefa;
+  --gs-border: #e2e0d4;
+
+  --gs-text: #282c22;
+  --gs-muted: #64695c;
+
+  --gs-green: #44563b;
+  --gs-green-dark: #283729;
+  --gs-green-light: #e9ede4;
+
+  --gs-olive: #e7ebdf;
+  --gs-amber: #f5e8d2;
+  --gs-blue: #e4edf1;
+  --gs-brick: #f2e4df;
+
+  --gs-radius-card: 15px;
+  --gs-radius-control: 9px;
+
+  --gs-sidebar-width: 248px;
+  --gs-header-height: 68px;
+
+  font-family: "Dana", sans-serif;
+  color: var(--gs-text);
+  direction: rtl;
+}

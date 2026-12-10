@@ -1,0 +1,365 @@
+
+.gs-admin .gs-admin-requests {
+  width: 100%;
+  color: #282c22;
+}
+
+.gs-admin .gs-requests-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 29px;
+}
+
+.gs-admin .gs-requests-heading h1 {
+  margin: 0;
+  font-size: 35px;
+  line-height: 1.5;
+  font-weight: 800;
+  color: #282c22;
+}
+
+.gs-admin .gs-requests-heading p {
+  margin: 5px 0 0;
+  color: #64695c;
+  font-size: 16px;
+}
+
+.gs-admin .gs-request-new {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 9px;
+  background: #44563b;
+  color: #fffefa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-admin .gs-request-new:hover {
+  background: #35462e;
+}
+
+.gs-admin .gs-requests-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.gs-admin .gs-requests-tabs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.gs-admin .gs-requests-tabs button {
+  min-height: 39px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #64695c;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.gs-admin .gs-requests-tabs button.active {
+  background: #e7eadf;
+  color: #44563b;
+  font-weight: 800;
+}
+
+.gs-admin .gs-request-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 130px;
+  min-height: 43px;
+  padding: 0 14px;
+  border: 1px solid #e2e0d4;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #44563b;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gs-admin .gs-request-filter.active {
+  background: #e7eadf;
+}
+
+.gs-admin .gs-request-filter-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -7px 0 18px;
+  padding: 14px 17px;
+  border: 1px solid #e2e0d4;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #64695c;
+  font-size: 13px;
+}
+
+.gs-admin .gs-request-filter-panel button {
+  margin-right: auto;
+  border: 0;
+  background: transparent;
+  color: #44563b;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.gs-admin .gs-requests-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 19px;
+  direction: rtl;
+  align-items: stretch;
+}
+
+.gs-admin .gs-request-column {
+  min-width: 0;
+  min-height: 672px;
+  padding: 11px 10px;
+  border: 1px solid #e2e0d4;
+  border-radius: 14px;
+  background: #efeee5;
+}
+
+.gs-admin .gs-request-column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 11px 10px;
+}
+
+.gs-admin .gs-request-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gs-admin .gs-request-status.received {
+  background: #e5eadf;
+  color: #44563b;
+}
+
+.gs-admin .gs-request-status.review {
+  background: #f5e9d4;
+  color: #80531f;
+}
+
+.gs-admin .gs-request-status.visit {
+  background: #e5edf0;
+  color: #365b6c;
+}
+
+.gs-admin .gs-request-status-dot,
+.gs-admin .gs-request-type-dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gs-admin .gs-request-count {
+  color: #64695c;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.gs-admin .gs-request-column-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.gs-admin .gs-request-card {
+  min-width: 0;
+  min-height: 196px;
+  padding: 13px 17px 0;
+  border: 1px solid #e2e0d4;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 2px 1px rgba(40, 44, 34, 0.035);
+}
+
+.gs-admin .gs-request-number {
+  display: block;
+  color: #64695c;
+  font-size: 12px;
+  text-align: right;
+}
+
+.gs-admin .gs-request-card h3 {
+  margin: 14px 0 15px;
+  color: #282c22;
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 800;
+  text-align: right;
+}
+
+.gs-admin .gs-request-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  padding: 3px 10px;
+  border-radius: 18px;
+  background: #eaeae4;
+  color: #5d6257;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gs-admin .gs-request-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  margin-top: 21px;
+  border-top: 1px solid #e2e0d4;
+}
+
+.gs-admin .gs-request-customer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #64695c;
+  font-size: 13px;
+}
+
+.gs-admin .gs-request-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #f0e4d2;
+  color: #44563b;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-request-open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #44563b;
+  cursor: pointer;
+}
+
+.gs-admin .gs-requests-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 25px;
+  border: 1px solid #e2e0d4;
+  border-radius: 14px;
+  background: #efeee5;
+  color: #64695c;
+  text-align: center;
+}
+
+.gs-admin .gs-requests-demo-note {
+  margin: 14px 0 0;
+  color: #858879;
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .gs-admin .gs-requests-board {
+    gap: 12px;
+  }
+
+  .gs-admin .gs-request-card {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .gs-admin .gs-request-card h3 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gs-admin .gs-requests-heading {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .gs-admin .gs-requests-heading h1 {
+    font-size: 27px;
+  }
+
+  .gs-admin .gs-request-new {
+    align-self: flex-start;
+  }
+
+  .gs-admin .gs-requests-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .gs-admin .gs-requests-tabs {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .gs-admin .gs-requests-tabs button {
+    flex: 0 0 auto;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .gs-admin .gs-request-filter {
+    align-self: flex-start;
+  }
+
+  .gs-admin .gs-requests-board {
+    grid-template-columns: 1fr;
+  }
+
+  .gs-admin .gs-request-column {
+    min-height: auto;
+    padding-bottom: 14px;
+  }
+
+  .gs-admin .gs-request-card {
+    min-height: 185px;
+  }
+}

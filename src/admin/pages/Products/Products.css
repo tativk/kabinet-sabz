@@ -1,0 +1,336 @@
+
+.gs-admin .gs-admin-products {
+  width: 100%;
+  color: #282c22;
+}
+
+.gs-admin .gs-products-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.gs-admin .gs-products-heading h1 {
+  margin: 0;
+  color: #282c22;
+  font-size: 35px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.gs-admin .gs-products-heading p {
+  margin: 5px 0 0;
+  color: #64695c;
+  font-size: 16px;
+}
+
+.gs-admin .gs-products-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  margin-top: 13px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #44563b;
+  color: #fffefa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-admin .gs-products-add:hover {
+  background: #35462e;
+}
+
+.gs-admin .gs-products-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.gs-admin .gs-products-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gs-admin .gs-products-filters button {
+  min-height: 39px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #64695c;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gs-admin .gs-products-filters button.active {
+  background: #e7eadf;
+  color: #44563b;
+  font-weight: 800;
+}
+
+.gs-admin .gs-products-category {
+  min-height: 39px;
+  min-width: 135px;
+  padding: 0 12px;
+  border: 1px solid #e2e0d4;
+  border-radius: 9px;
+  outline: none;
+  background: #fffefa;
+  color: #64695c;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gs-admin .gs-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 17px;
+  direction: rtl;
+}
+
+.gs-admin .gs-product-card {
+  min-width: 0;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid #e2e0d4;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 2px 1px rgba(40, 44, 34, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gs-admin .gs-product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(40, 44, 34, 0.09);
+}
+
+.gs-admin .gs-product-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 225px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #e7e5d9;
+}
+
+.gs-admin .gs-product-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gs-admin .gs-product-stock {
+  position: absolute;
+  top: 11px;
+  right: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 22px);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gs-admin .gs-product-stock i {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gs-admin .gs-product-stock.available {
+  background: #e7eadf;
+  color: #44563b;
+}
+
+.gs-admin .gs-product-stock.low {
+  background: #f5e8d4;
+  color: #80552b;
+}
+
+.gs-admin .gs-product-stock.out {
+  background: #f5e2dc;
+  color: #934b35;
+}
+
+.gs-admin .gs-product-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 78px;
+  padding: 14px 10px 8px;
+}
+
+.gs-admin .gs-product-info h2 {
+  margin: 0 0 7px;
+  color: #282c22;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-product-info p {
+  margin: 0;
+  color: #64695c;
+  font-size: 13px;
+}
+
+.gs-admin .gs-product-category {
+  display: inline-block;
+  margin-top: 3px;
+  color: #858879;
+  font-size: 11px;
+  text-align: left;
+}
+
+.gs-admin .gs-product-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+  padding: 0 9px 5px;
+  color: #64695c;
+  font-size: 11px;
+}
+
+.gs-admin .gs-product-card-footer svg {
+  color: #44563b;
+}
+
+.gs-admin .gs-products-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  margin-top: 15px;
+  border: 1px solid #e2e0d4;
+  border-radius: 15px;
+  background: #fffefa;
+  color: #64695c;
+  text-align: center;
+}
+
+.gs-admin .gs-products-empty h2 {
+  margin: 12px 0 5px;
+  color: #282c22;
+  font-size: 18px;
+}
+
+.gs-admin .gs-products-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.gs-admin .gs-products-demo-note {
+  margin: 13px 0 0;
+  color: #858879;
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .gs-admin .gs-products-grid {
+    gap: 16px 12px;
+  }
+
+  .gs-admin .gs-product-image-wrap {
+    height: 185px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gs-admin .gs-products-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gs-admin .gs-products-heading h1 {
+    font-size: 27px;
+  }
+
+  .gs-admin .gs-products-add {
+    align-self: flex-start;
+    margin-top: 5px;
+  }
+
+  .gs-admin .gs-products-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .gs-admin .gs-products-filters {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .gs-admin .gs-products-filters button {
+    flex: 0 0 auto;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .gs-admin .gs-products-category {
+    width: 100%;
+  }
+
+  .gs-admin .gs-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gs-admin .gs-product-image-wrap {
+    height: 145px;
+  }
+
+  .gs-admin .gs-product-info {
+    min-height: 70px;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 7px 6px;
+  }
+
+  .gs-admin .gs-product-info h2 {
+    font-size: 15px;
+  }
+
+  .gs-admin .gs-product-info p {
+    font-size: 12px;
+  }
+
+  .gs-admin .gs-product-category {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .gs-admin .gs-products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gs-admin .gs-product-image-wrap {
+    height: 205px;
+  }
+}
