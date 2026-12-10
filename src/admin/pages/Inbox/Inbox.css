@@ -1,0 +1,389 @@
+
+.gs-admin .gs-admin-inbox {
+  width: 100%;
+  color: #282c22;
+}
+
+.gs-admin .gs-inbox-heading {
+  margin-bottom: 24px;
+}
+
+.gs-admin .gs-inbox-heading h1 {
+  margin: 0;
+  color: #282c22;
+  font-size: 35px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.gs-admin .gs-inbox-heading p {
+  margin: 5px 0 0;
+  color: #64695c;
+  font-size: 16px;
+}
+
+.gs-admin .gs-inbox-tabs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 21px;
+}
+
+.gs-admin .gs-inbox-tabs button {
+  min-height: 39px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #64695c;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gs-admin .gs-inbox-tabs button.active {
+  background: #e7eadf;
+  color: #44563b;
+  font-weight: 800;
+}
+
+.gs-admin .gs-inbox-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 398px;
+  gap: 20px;
+  direction: rtl;
+  align-items: stretch;
+}
+
+.gs-admin .gs-inbox-conversations,
+.gs-admin .gs-inbox-chat {
+  min-width: 0;
+  min-height: 630px;
+  border: 1px solid #e2e0d4;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 2px 1px rgba(40, 44, 34, 0.04);
+}
+
+.gs-admin .gs-inbox-conversations {
+  padding: 17px 10px;
+}
+
+.gs-admin .gs-inbox-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 10px 20px;
+}
+
+.gs-admin .gs-inbox-list-heading h2,
+.gs-admin .gs-inbox-chat-header h2 {
+  margin: 0;
+  color: #282c22;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-inbox-list-heading > span {
+  color: #44563b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gs-admin .gs-inbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.gs-admin .gs-inbox-conversation {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  min-height: 99px;
+  padding: 16px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: right;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.gs-admin .gs-inbox-conversation:hover {
+  background: #f6f5ef;
+}
+
+.gs-admin .gs-inbox-conversation.selected {
+  background: #e7eadf;
+}
+
+.gs-admin .gs-inbox-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  border-radius: 50%;
+  color: #44563b;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-inbox-avatar.green {
+  background: #d4ddca;
+}
+
+.gs-admin .gs-inbox-avatar.sand {
+  background: #f0dfc9;
+}
+
+.gs-admin .gs-inbox-avatar.blue {
+  background: #dce5e8;
+}
+
+.gs-admin .gs-inbox-avatar.peach {
+  background: #ead9ce;
+}
+
+.gs-admin .gs-inbox-conversation-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding-top: 2px;
+}
+
+.gs-admin .gs-inbox-conversation-content strong {
+  color: #282c22;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-inbox-conversation-content > span {
+  overflow: hidden;
+  color: #64695c;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gs-admin .gs-inbox-conversation-time {
+  flex: 0 0 auto;
+  padding-top: 3px;
+  color: #777b6d;
+  font-size: 11px;
+}
+
+.gs-admin .gs-inbox-chat {
+  display: flex;
+  flex-direction: column;
+  padding: 17px 18px 22px;
+}
+
+.gs-admin .gs-inbox-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 0 17px;
+  border-bottom: 1px solid #e2e0d4;
+}
+
+.gs-admin .gs-inbox-chat-header span {
+  color: #44563b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gs-admin .gs-inbox-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 380px;
+  padding: 27px 7px;
+}
+
+.gs-admin .gs-inbox-day {
+  align-self: center;
+  margin-bottom: 1px;
+  color: #777b6d;
+  font-size: 12px;
+}
+
+.gs-admin .gs-inbox-message {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: fit-content;
+  max-width: 72%;
+  padding: 14px 16px;
+  border-radius: 13px;
+}
+
+.gs-admin .gs-inbox-message p {
+  margin: 0;
+  color: #282c22;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.gs-admin .gs-inbox-message > span {
+  color: #777b6d;
+  font-size: 11px;
+}
+
+.gs-admin .gs-inbox-message.incoming {
+  align-self: flex-start;
+  background: #f0efe7;
+}
+
+.gs-admin .gs-inbox-message.outgoing {
+  align-self: flex-end;
+  background: #e7eadf;
+}
+
+.gs-admin .gs-inbox-message.outgoing p {
+  color: #44563b;
+}
+
+.gs-admin .gs-inbox-reply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 17px;
+  border-top: 1px solid #e2e0d4;
+}
+
+.gs-admin .gs-inbox-reply label {
+  color: #64695c;
+  font-size: 12px;
+}
+
+.gs-admin .gs-inbox-reply input {
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #e2e0d4;
+  border-radius: 9px;
+  outline: none;
+  background: #f6f5ef;
+  color: #282c22;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.gs-admin .gs-inbox-reply input:focus {
+  border-color: #829176;
+}
+
+.gs-admin .gs-inbox-reply button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  margin-top: 13px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 9px;
+  background: #44563b;
+  color: #fffefa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gs-admin .gs-inbox-reply button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.gs-admin .gs-inbox-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  border: 1px solid #e2e0d4;
+  border-radius: 15px;
+  background: #fffefa;
+  color: #64695c;
+  text-align: center;
+}
+
+.gs-admin .gs-inbox-placeholder h2 {
+  margin: 13px 0 5px;
+  color: #282c22;
+  font-size: 19px;
+}
+
+.gs-admin .gs-inbox-placeholder p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.gs-admin .gs-inbox-demo-note {
+  margin: 13px 0 0;
+  color: #858879;
+  font-size: 11px;
+}
+
+@media (max-width: 1050px) {
+  .gs-admin .gs-inbox-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 13px;
+  }
+
+  .gs-admin .gs-inbox-chat {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gs-admin .gs-inbox-heading h1 {
+    font-size: 27px;
+  }
+
+  .gs-admin .gs-inbox-tabs {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .gs-admin .gs-inbox-tabs button {
+    flex: 0 0 auto;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .gs-admin .gs-inbox-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gs-admin .gs-inbox-conversations {
+    grid-row: 1;
+    min-height: auto;
+  }
+
+  .gs-admin .gs-inbox-chat {
+    grid-row: 2;
+    min-height: 540px;
+  }
+
+  .gs-admin .gs-inbox-message {
+    max-width: 88%;
+  }
+}

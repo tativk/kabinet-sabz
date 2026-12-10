@@ -19,7 +19,7 @@ import ProjectRequest from "../pages/ProjectRequest";
 import Blog from "../pages/Blog";
 import ArticleDetails from "../pages/ArticleDetails";
 import ServiceDetails from "../pages/ServiceDetails";
-import Admin from "../pages/admin";
+import AdminRoutes from "../admin/AdminRoutes";
 
 const AppRoutes = () => {
   return (
@@ -44,7 +44,7 @@ const AppRoutes = () => {
       <Route path="/Blog" element={<Blog />} />
       <Route path="/ArticleDetails" element={<ArticleDetails />} />
       <Route path="/Services/:id" element={<ServiceDetails />} />
-      <Route path="/admin" element={<Admin />} />
+      <Route path="/admin/*" element={<AdminRoutes />} />
     </Routes>
   );
 };

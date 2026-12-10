@@ -1,0 +1,365 @@
+
+.gs-admin .gs-admin-orders {
+  width: 100%;
+  color: #282c22;
+}
+
+.gs-admin .gs-orders-heading {
+  margin-bottom: 25px;
+}
+
+.gs-admin .gs-orders-heading h1 {
+  margin: 0;
+  color: #282c22;
+  font-size: 35px;
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+.gs-admin .gs-orders-heading p {
+  margin: 5px 0 0;
+  color: #64695c;
+  font-size: 16px;
+}
+
+.gs-admin .gs-orders-tabs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 23px;
+}
+
+.gs-admin .gs-orders-tabs button {
+  min-height: 39px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #64695c;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gs-admin .gs-orders-tabs button.active {
+  background: #e7eadf;
+  color: #44563b;
+  font-weight: 800;
+}
+
+.gs-admin .gs-orders-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 346px;
+  gap: 20px;
+  direction: rtl;
+  align-items: start;
+}
+
+.gs-admin .gs-orders-table-card,
+.gs-admin .gs-order-receipt {
+  min-width: 0;
+  border: 1px solid #e2e0d4;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 2px 1px rgba(40, 44, 34, 0.04);
+}
+
+.gs-admin .gs-orders-table-card {
+  padding: 13px 8px 8px;
+}
+
+.gs-admin .gs-orders-table-card h2,
+.gs-admin .gs-order-receipt h2 {
+  margin: 0;
+  padding: 0 12px 16px;
+  color: #282c22;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-orders-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.gs-admin .gs-orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.gs-admin .gs-orders-table thead {
+  background: #f1f1e9;
+}
+
+.gs-admin .gs-orders-table th {
+  height: 38px;
+  padding: 0 14px;
+  color: #64695c;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-orders-table thead th:first-child {
+  border-radius: 0 9px 9px 0;
+}
+
+.gs-admin .gs-orders-table thead th:last-child {
+  border-radius: 9px 0 0 9px;
+}
+
+.gs-admin .gs-orders-table td {
+  height: 70px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #e2e0d4;
+  color: #282c22;
+  font-size: 14px;
+}
+
+.gs-admin .gs-orders-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.gs-admin .gs-orders-table tbody tr {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.gs-admin .gs-orders-table tbody tr:hover,
+.gs-admin .gs-orders-table tbody tr.selected {
+  background: #fbfaf5;
+}
+
+.gs-admin .gs-orders-table td:first-child strong,
+.gs-admin .gs-orders-table td:first-child span {
+  display: block;
+}
+
+.gs-admin .gs-orders-table td:first-child strong {
+  margin-bottom: 4px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-orders-table td:first-child span {
+  color: #777b6d;
+  font-size: 12px;
+}
+
+.gs-admin .gs-order-payment {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-order-payment i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gs-admin .gs-order-payment.success {
+  background: #e6eadf;
+  color: #44563b;
+}
+
+.gs-admin .gs-order-payment.failed {
+  background: #f6e5df;
+  color: #934b32;
+}
+
+.gs-admin .gs-order-payment.pending {
+  background: #f5e9d4;
+  color: #80531f;
+}
+
+.gs-admin .gs-orders-no-result {
+  height: 110px !important;
+  color: #777b6d !important;
+  text-align: center;
+}
+
+.gs-admin .gs-order-receipt {
+  padding: 16px 20px 20px;
+}
+
+.gs-admin .gs-order-receipt h2 {
+  padding: 0 0 17px;
+}
+
+.gs-admin .gs-order-product {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 103px;
+  padding: 0 2px 17px;
+  border-bottom: 1px solid #e2e0d4;
+}
+
+.gs-admin .gs-order-product-info h3 {
+  margin: 0 0 8px;
+  color: #282c22;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-order-product-info p {
+  margin: 0;
+  color: #64695c;
+  font-size: 13px;
+}
+
+.gs-admin .gs-order-product-image {
+  width: 95px;
+  height: 85px;
+  flex: 0 0 95px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.gs-admin .gs-order-receipt-details {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 19px 0 24px;
+}
+
+.gs-admin .gs-order-receipt-details > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #64695c;
+  font-size: 14px;
+}
+
+.gs-admin .gs-order-receipt-details strong {
+  color: #282c22;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.gs-admin .gs-order-receipt-details strong.gs-order-paid {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.gs-admin .gs-order-receipt-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.gs-admin .gs-order-receipt-field label {
+  color: #64695c;
+  font-size: 12px;
+}
+
+.gs-admin .gs-order-receipt-field > div,
+.gs-admin .gs-order-receipt-field input {
+  width: 100%;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #e2e0d4;
+  border-radius: 9px;
+  background: #f6f5ef;
+  color: #282c22;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.gs-admin .gs-order-receipt-field input {
+  outline: none;
+}
+
+.gs-admin .gs-order-receipt-field input:focus {
+  border-color: #829176;
+}
+
+.gs-admin .gs-order-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 43px;
+  margin-top: 40px;
+  border: 0;
+  border-radius: 9px;
+  background: #44563b;
+  color: #fffefa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gs-admin .gs-order-submit:hover {
+  background: #35462e;
+}
+
+.gs-admin .gs-orders-demo-note {
+  margin: 13px 0 0;
+  color: #858879;
+  font-size: 11px;
+}
+
+@media (max-width: 1050px) {
+  .gs-admin .gs-orders-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 14px;
+  }
+
+  .gs-admin .gs-order-receipt {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .gs-admin .gs-orders-table th,
+  .gs-admin .gs-orders-table td {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gs-admin .gs-orders-heading h1 {
+    font-size: 27px;
+  }
+
+  .gs-admin .gs-orders-tabs {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 5px;
+  }
+
+  .gs-admin .gs-orders-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gs-admin .gs-order-receipt {
+    grid-row: 1;
+  }
+
+  .gs-admin .gs-orders-table-card {
+    grid-row: 2;
+  }
+
+  .gs-admin .gs-orders-table {
+    min-width: 590px;
+  }
+
+  .gs-admin .gs-order-submit {
+    margin-top: 25px;
+  }
+}

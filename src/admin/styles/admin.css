@@ -1,0 +1,412 @@
+@font-face {
+  font-family: "Dana";
+  src: url("../assets/fonts/dana-fanum-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Dana";
+  src: url("../assets/fonts/dana-fanum-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+
+/* تمام قوانین فقط داخل پنل مدیریت اعمال می‌شوند */
+
+.gs-admin,
+.gs-admin * {
+  box-sizing: border-box;
+}
+
+.gs-admin {
+  width: 100%;
+  min-height: 100vh;
+  direction: rtl;
+  background: var(--gs-bg);
+  color: var(--gs-text);
+  font-family: "Dana", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: right;
+}
+
+.gs-admin button,
+.gs-admin input,
+.gs-admin textarea,
+.gs-admin select {
+  font-family: inherit;
+}
+
+.gs-admin button {
+  color: inherit;
+}
+
+.gs-admin a {
+  color: inherit;
+}
+
+.gs-admin-shell {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.gs-admin-main {
+  min-height: 100vh;
+  margin-right: var(--gs-sidebar-width);
+  min-width: 0;
+}
+
+.gs-admin-content {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 40px 40px;
+}
+
+.gs-admin-page-heading {
+  margin: 0 0 28px;
+}
+
+.gs-admin-page-heading h1 {
+  margin: 0;
+  color: var(--gs-text);
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.gs-admin-page-heading p {
+  margin: 4px 0 0;
+  color: var(--gs-muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Sidebar */
+
+.gs-admin-sidebar {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--gs-sidebar-width);
+  display: flex;
+  flex-direction: column;
+  padding: 19px 10px 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--gs-sidebar-bg);
+  border-left: 1px solid var(--gs-border);
+}
+
+.gs-admin-brand {
+  height: 72px;
+  flex: 0 0 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--gs-green-dark);
+  color: #fffefa;
+}
+
+.gs-admin-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.gs-admin-brand-copy strong {
+  font-size: 23px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.gs-admin-brand-copy span {
+  font-size: 12px;
+  color: #d8ddcf;
+}
+
+.gs-admin-brand-symbol {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: #e7e4d2;
+}
+
+.gs-admin-menu-group {
+  margin-top: 14px;
+}
+
+.gs-admin-menu-heading {
+  height: 27px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px;
+  color: var(--gs-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gs-admin-menu-heading::before {
+  content: "";
+  width: 70px;
+  height: 1px;
+  background: #d9d8cb;
+}
+
+.gs-admin-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gs-admin-menu-link {
+  position: relative;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--gs-text);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.gs-admin-menu-link:hover {
+  background: #e7e8dc;
+}
+
+.gs-admin-menu-link.gs-active {
+  background: var(--gs-green);
+  color: #fffefa;
+  font-weight: 700;
+}
+
+.gs-admin-menu-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: grid;
+  place-items: center;
+}
+
+.gs-admin-menu-label {
+  flex: 1;
+}
+
+.gs-admin-menu-count {
+  min-width: 18px;
+  color: inherit;
+  text-align: center;
+  font-size: 12px;
+}
+
+.gs-admin-sidebar-bottom {
+  margin-top: auto;
+  min-height: 94px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 10px;
+  border-top: 1px solid var(--gs-border);
+}
+
+.gs-admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gs-admin-avatar {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e0ddc9;
+  color: var(--gs-green);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.gs-admin-profile-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gs-admin-profile-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gs-admin-profile-copy span {
+  color: var(--gs-muted);
+  font-size: 12px;
+}
+
+.gs-admin-profile-action {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--gs-green);
+}
+
+/* Header */
+
+.gs-admin-header {
+  height: var(--gs-header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 38px;
+  background: var(--gs-card);
+  border-bottom: 1px solid var(--gs-border);
+}
+
+.gs-admin-header-right,
+.gs-admin-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.gs-admin-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gs-muted);
+  font-size: 14px;
+}
+
+.gs-admin-breadcrumb strong {
+  color: var(--gs-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.gs-admin-search {
+  width: 191px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: #f4f2eb;
+  color: var(--gs-muted);
+}
+
+.gs-admin-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--gs-text);
+  font-size: 12px;
+}
+
+.gs-admin-search input::placeholder {
+  color: var(--gs-muted);
+}
+
+.gs-admin-notification {
+  position: relative;
+  width: 28px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--gs-green-dark);
+}
+
+.gs-admin-notification-dot {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+@font-face {
+  font-family: "Dana";
+  src: url("../../../public/fonts/dana/dana-fanum-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Dana";
+  src: url("../../../public/fonts/dana/dana-fanum-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+  background: #b87543;
+  border: 1px solid var(--gs-card);
+}
+
+.gs-admin-mobile-menu-button {
+  display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .gs-admin-sidebar {
+    display: none;
+  }
+
+  .gs-admin-main {
+    margin-right: 0;
+  }
+
+  .gs-admin-content {
+    padding: 24px 20px 100px;
+  }
+
+  .gs-admin-mobile-menu-button {
+    display: grid;
+  }
+}
+
+@media (max-width: 480px) {
+  .gs-admin-header {
+    padding: 0 16px;
+  }
+
+  .gs-admin-content {
+    padding: 20px 16px 100px;
+  }
+
+  .gs-admin-search {
+    display: none;
+  }
+
+  .gs-admin-page-heading h1 {
+    font-size: 27px;
+  }
+}

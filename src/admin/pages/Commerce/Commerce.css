@@ -1,0 +1,371 @@
+
+.gs-commerce {
+  width: 100%;
+  color: #282c22;
+  direction: rtl;
+}
+
+.gs-commerce-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.gs-commerce-heading h1 {
+  margin: 0 0 8px;
+  color: #282c22;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.gs-commerce-heading p {
+  margin: 0;
+  color: #64695c;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.gs-commerce-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 10px;
+  background: #44563b;
+  color: #fffefa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.gs-commerce-add-button:hover {
+  background: #283729;
+  transform: translateY(-1px);
+}
+
+.gs-commerce-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.gs-commerce-tab {
+  min-height: 39px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #64695c;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.gs-commerce-tab:hover,
+.gs-commerce-tab.active {
+  background: #e7eadf;
+  color: #44563b;
+  font-weight: 700;
+}
+
+.gs-commerce-layout {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.95fr) minmax(0, 1.8fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.gs-commerce-editor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 440px;
+  padding: 18px 19px 14px;
+  border: 1px solid #e2e0d4;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 2px 1px rgba(40, 44, 34, 0.07);
+}
+
+.gs-commerce-editor h2 {
+  margin: 0;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #e2e0d4;
+  color: #282c22;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.gs-commerce-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.gs-commerce-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.gs-commerce-field label {
+  color: #64695c;
+  font-size: 13px;
+}
+
+.gs-commerce-field input,
+.gs-commerce-field select,
+.gs-commerce-field textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #e2e0d4;
+  border-radius: 9px;
+  outline: none;
+  background: #f6f4ed;
+  color: #282c22;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gs-commerce-field textarea {
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.gs-commerce-field input:focus,
+.gs-commerce-field select:focus,
+.gs-commerce-field textarea:focus {
+  border-color: #718264;
+  box-shadow: 0 0 0 3px rgba(68, 86, 59, 0.09);
+}
+
+.gs-commerce-save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 43px;
+  margin-top: auto;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #44563b;
+  color: #fffefa;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.gs-commerce-save-button:hover {
+  background: #283729;
+}
+
+.gs-commerce-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.gs-commerce-shipping-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  min-height: 149px;
+  padding: 20px 21px;
+  border: 1px solid #e2e0d4;
+  border-radius: 16px;
+  background: #fffefa;
+  color: #282c22;
+  text-align: right;
+  cursor: pointer;
+  box-shadow: 0 2px 1px rgba(40, 44, 34, 0.07);
+  transition: border-color 0.2s ease, background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.gs-commerce-shipping-card:hover {
+  border-color: #cbd2c1;
+  transform: translateY(-1px);
+}
+
+.gs-commerce-shipping-card.active {
+  background: #fffefa;
+  border-color: #e2e0d4;
+}
+
+.gs-commerce-shipping-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 63px;
+  width: 63px;
+  height: 63px;
+  border-radius: 14px;
+  background: #e7eadf;
+  color: #44563b;
+}
+
+.gs-commerce-shipping-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+}
+
+.gs-commerce-shipping-copy strong {
+  color: #282c22;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.gs-commerce-shipping-copy small {
+  color: #64695c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.gs-commerce-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gs-commerce-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.gs-commerce-status.active-status {
+  background: #e7ebdf;
+  color: #46583c;
+}
+
+.gs-commerce-status.draft-status {
+  background: #f7ead5;
+  color: #8c5b27;
+}
+
+.gs-commerce-status.review-status {
+  background: #e6edf0;
+  color: #456575;
+}
+
+.gs-commerce-card-arrow {
+  flex-shrink: 0;
+  color: #44563b;
+}
+
+@media (max-width: 1050px) {
+  .gs-commerce-layout {
+    grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.5fr);
+    gap: 14px;
+  }
+
+  .gs-commerce-shipping-card {
+    gap: 13px;
+    padding: 17px;
+  }
+
+  .gs-commerce-shipping-copy strong {
+    font-size: 17px;
+  }
+
+  .gs-commerce-shipping-copy small {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gs-commerce-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gs-commerce-heading h1 {
+    font-size: 27px;
+  }
+
+  .gs-commerce-heading p {
+    font-size: 14px;
+  }
+
+  .gs-commerce-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gs-commerce-list {
+    order: 1;
+    gap: 13px;
+  }
+
+  .gs-commerce-editor {
+    order: 2;
+    min-height: 400px;
+  }
+
+  .gs-commerce-shipping-card {
+    min-height: 125px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gs-commerce-tabs {
+    gap: 4px;
+  }
+
+  .gs-commerce-tab {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .gs-commerce-shipping-card {
+    gap: 11px;
+    padding: 13px;
+  }
+
+  .gs-commerce-shipping-icon {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .gs-commerce-shipping-copy strong {
+    font-size: 15px;
+  }
+
+  .gs-commerce-shipping-copy small {
+    font-size: 12px;
+  }
+}
