@@ -1,23 +1,63 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./login.css";
-const base = process.env.REACT_APP_AUTH_API,
+const base = "/api/v1/auth",
   preview = !base,
   assets = (process.env.PUBLIC_URL || "") + "/images/";
 const num = (s) =>
   s.replace(/[۰-۹٠-٩]/g, (c) =>
     String(c.charCodeAt(0) - (c >= "۰" ? 1776 : 1632)),
   );
+async function readJson(response, stage) {
+  const text = await response.text();
+  try {
+    return text ? JSON.parse(text) : {};
+  } catch {
+    const hint =
+      response.status === 404
+        ? "مسیر API پیدا نشد؛ آدرس‌های پراکسی و بک‌اند را بررسی کنید."
+        : "به‌جای پاسخ JSON، صفحه HTML دریافت شد؛ اتصال پراکسی به بک‌اند برقرار نیست.";
+    throw Error(`${stage}: ${hint} (HTTP ${response.status})`);
+  }
+}
+
 async function request(path, payload) {
-  const r = await fetch(base.replace(/\/$/, "") + "/" + path, {
+  const api = base.replace(/\/$/, "");
+
+  const session = await fetch(`${api}/session`, {
+    credentials: "include",
+    cache: "no-store",
+    headers: { Accept: "application/json" },
+  });
+  const sessionData = await readJson(session, "دریافت نشست");
+  if (!session.ok) {
+    throw Error(
+      session.status === 404
+        ? "مسیر نشست در بک‌اند پیدا نشد؛ سرور API درست شناسایی نشده یا نسخه بک‌اند با فایل‌های ارسالی متفاوت است."
+        : sessionData.detail || `دریافت نشست ناموفق بود (${session.status}).`
+    );
+  }
+
+  const csrfToken = sessionData.csrfToken;
+  if (!csrfToken) throw Error("توکن امنیتی دریافت نشد.");
+
+  const response = await fetch(`${api}/${path}`, {
     method: "POST",
     credentials: "include",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-CSRFToken": csrfToken,
+    },
     body: JSON.stringify(payload),
   });
-  if (!r.ok)
-    throw Error("درخواست تأیید نشد. اطلاعات را بررسی و دوباره تلاش کنید.");
-  return r.json();
+
+  const data = await readJson(response, "ورود");
+  if (!response.ok) {
+    throw Error(data.detail || `درخواست تأیید نشد (${response.status}).`);
+  }
+  return data;
 }
+
 export default function Login() {
   const [flow, F] = useState("login"),
     [step, S] = useState(1),
@@ -90,7 +130,7 @@ export default function Login() {
           const d = await request("login", { phone, password: pass, remember });
           if (d.authenticated !== true) throw Error("ورود تأیید نشد.");
           window.location.assign(
-            process.env.REACT_APP_DASHBOARD_PATH || "/dashboard",
+            "/admin",
           );
         }
       } else if (step === 1 || resend) {

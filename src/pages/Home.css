@@ -3365,6 +3365,8 @@ background-size: 100% 100%;
   display: none !important;
 }
 
+
+
 /* Tablet */
 @media (min-width: 641px) and (max-width: 1023px) {
   .home-page .home-hero-content {
